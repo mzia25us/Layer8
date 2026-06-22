@@ -1,18 +1,35 @@
+# Python
 __pycache__/
 *.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
 venv/
 .venv/
+env/
 
+# Secrets
 .env
 .env.*
 !.env.example
 
+# Private packet captures
 *.pcap
 *.pcapng
 
+# Local databases
 *.db
 *.sqlite
 *.sqlite3
 
+# Testing and cache files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor and operating-system files
 .vscode/
+.idea/
 Thumbs.db
+.DS_Store
