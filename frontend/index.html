@@ -81,11 +81,25 @@
 
     <main class="main-content">
         <section class="preview-card">
-            <h2>Analyse a PCAP file</h2>
+            <div class="analysis-header">
+                <div>
+                    <h2>Analyse a PCAP file</h2>
 
-            <p>
-                Upload a packet capture file and Layer8 will explain the traffic to you.
-            </p>
+                    <p>
+                        Upload a packet capture file and Layer8 will explain the traffic to you.
+                    </p>
+                
+                </div>
+
+                <article class="packet-card">
+                    <i data-lucide="boxes"></i>
+
+                    <div>
+                        <span>Packets Detected</span>
+                        <strong id="packet-stat">--</strong>
+                    </div>
+                </article>
+            </div>
 
             <div class="upload-area">
                 <label for="pcap-file">Choose a .pcap files</label>

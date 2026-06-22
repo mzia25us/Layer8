@@ -366,6 +366,52 @@ body {
   color: var(--ink);
 }
 
+.analysis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.packet-card {
+  min-width: 170px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.packet-card svg {
+  width: 24px;
+  color: var(--terracotta);
+}
+
+.packet-card span {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.packet-card strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--forest-dark);
+  font-size: 25px;
+}
+
+@media (max-width: 600px) {
+  .analysis-header {
+    flex-direction: column;
+  }
+
+  .packet-card {
+    width: 100%;
+  }
+}
+
 @media (max-width: 760px) {
   body {
     display: block;

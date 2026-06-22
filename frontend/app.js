@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const resultsSection = document.getElementById("results-section");
     const summaryOutput = document.getElementById("summary-output");
     const packetCount = document.getElementById("packet-count");
-
+    const packetStat = document.getElementById("packet-stat");
     // Helps us spot incorrect IDs in the HTML
     if (
         !fileInput ||
@@ -15,7 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
         !statusMessage ||
         !resultsSection ||
         !summaryOutput ||
-        !packetCount
+        !packetCount ||
+        !packetStat
     ) {
         console.error("Layer8 could not find one or more HTML elements.");
         return;
@@ -56,6 +57,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             packetCount.textContent =
                 "Packets found: " + data.total_packets;
+
+            packetStat.textContent = data.total_packets;
 
             summaryOutput.textContent = data.summary;
 
