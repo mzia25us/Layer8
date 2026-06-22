@@ -1,0 +1,187 @@
+# ------ THESE ARE HOW TO GET TO THE WEBSITE AND RUN UVICORN ------
+# http://127.0.0.1:8000 -> THIS IS HOW TO GET TO THE WEBSITE.
+# This is how to start UVICORN.
+# cd C:\Users\mzia2\Layer8\backend
+# python -m uvicorn app:app --reload
+import os
+import tempfile
+from collections import Counter
+
+import ollama
+from pathlib import Path
+# scapy functions used for PCAP parsing
+from scapy.all import rdpcap, TCP, UDP, ARP, DNS, IP
+
+from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+app = FastAPI()
+
+# Go from backend/app.py up to Layer8, then into frontend
+PROJECT_FOLDER = Path(__file__).resolve().parent.parent
+FRONTEND_FOLDER = PROJECT_FOLDER / "frontend"
+
+# Lets FastAPI access index.html, style.css and app.js
+app.mount(
+    "/frontend",
+    StaticFiles(directory=str(FRONTEND_FOLDER)),
+    name="frontend"
+)
+
+@app.get("/")
+def home():
+    return FileResponse(str(FRONTEND_FOLDER / "index.html"))
+
+def analyse_pcap(file_path):
+    packets = rdpcap(file_path)
+
+    protocol_counts = Counter()
+    ip_conversations = Counter()
+    dns_queries = []
+
+    dns_requests = 0
+    dns_responses = 0
+
+    for pkt in packets:
+        if pkt.haslayer(TCP):
+            protocol_counts['TCP'] += 1
+
+        if pkt.haslayer(UDP):
+            protocol_counts['UDP'] += 1
+
+        if pkt.haslayer(ARP):
+            protocol_counts['ARP'] += 1
+
+        if pkt.haslayer(DNS):
+            protocol_counts['DNS'] += 1
+
+            dns_layer = pkt[DNS]
+
+            if dns_layer.qr == 0:
+                dns_requests += 1
+
+                if dns_layer.qd:
+                    domain = dns_layer.qd.qname.decode(
+                        errors='ignore' 
+                    ).rstrip('.')
+
+                    dns_queries.append(domain)
+
+            elif dns_layer.qr == 1:
+                dns_responses += 1
+
+        if pkt.haslayer(IP):
+            src = pkt[IP].src
+            dst = pkt[IP].dst
+
+            ip_conversations[(src, dst)] += 1
+
+
+    findings = {
+        "total_packets": len(packets),
+        "protocol_breakdown": dict(protocol_counts),
+        "top_conversations": [
+            {
+                "source": src,
+                "destination": dst,
+                "packet_count": count,
+            }
+            for (src, dst), count in ip_conversations.most_common(5)
+
+        ],
+
+        "dns_requests": dns_requests,
+        "dns_responses": dns_responses,
+        "sample_dns_queries": dns_queries[:5]
+    }
+
+    return findings
+
+def generate_ai_summary(findings):
+    prompt = f"""
+You are Layer8, a beginner-friendly network troubleshooting assistant.
+Explain these PCAP findings in simple terms.
+
+Findings:
+ - Total packets: {findings["total_packets"]}
+ - Protocol breakdown: {findings["protocol_breakdown"]}
+ - DNS requests: {findings["dns_requests"]}
+ - DNS responses: {findings["dns_responses"]}
+ - Sample DNS queries: {findings["sample_dns_queries"]}
+ - Top conversations: {findings["top_conversations"]}
+
+Use these headings:
+
+1. Quick summary
+2. What was detected
+3. Why it matters
+4. Things worth checking
+5. Suggested next steps
+
+Keep it concise and beginner-friendly. Avoid too much heavy, technical jargon. 
+
+Think as if you are explaining it to a non-technical person.
+
+Important:
+ - Explain only what is supported by the findings. 
+ - Say "may" or "could" for possible causes.
+ - Do not claim traffic is malicious without clear evidence.
+"""
+    
+    response = ollama.chat(
+        model="llama3.2:3b",
+        messages=[
+            {
+                "role": "user",
+                "content": prompt,
+            }
+        ],
+    )
+
+    return response['message']['content']
+
+@app.post("/analyse")
+async def analyse_file(file: UploadFile = File(...)):
+    if not file.filename:
+        raise HTTPException(
+            status_code=400,
+            detail="Please choose a PCAP file first."
+        )
+    
+    if not file.filename.lower().endswith(".pcap"):
+        raise HTTPException(
+            status_code=400,
+            detail="Please upload a valid PCAP file."
+        )
+    
+    temp_path = None
+
+    try:
+        with tempfile.NamedTemporaryFile(
+            delete=False,
+            suffix=".pcap",
+        ) as temp_file:
+            temp_file.write(await file.read())
+            temp_path = temp_file.name
+
+        findings = analyse_pcap(temp_path)
+
+        summary = generate_ai_summary(findings)
+
+        return{
+            "summary": summary,
+            "total_packets": findings["total_packets"],
+            "protocol_breakdown": findings["protocol_breakdown"],
+        }
+
+    except Exception as error:
+        print("Something went wrong:", error)
+
+        raise HTTPException(
+            status_code=500,
+            detail="Layer8 could not analyse that PCAP file.",
+        )
+    finally:
+        if temp_path and os.path.exists(temp_path):
+            os.remove(temp_path)
