@@ -252,10 +252,15 @@ body {
 
 .main-content {
   flex: 1;
+  min-height: 100vh;
   padding: 40px;
   background:
-    linear-gradient(rgba(223, 229, 220, 0.82), rgba(223, 229, 220, 0.82)),
+    linear-gradient(rbga(223, 229, 220, 0.82), rgba(223, 229, 220, 0.82)),
     linear-gradient(135deg, var(--canvas-warm), var(--sage-soft));
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
 }
 
 .preview-card {
@@ -411,8 +416,8 @@ body {
 
 .sidebar-toggle {
   position: fixed;
-  top: 20px;
-  left: 220px;
+  top: 25px;
+  left: 205px;
   z-index: 1000;
 
   width: 42px;
@@ -452,6 +457,39 @@ body.sidebar-hidden .sidebar {
 
 body.sidebar-hidden .sidebar-toggle {
   left: 16px;
+}
+
+#download-report-button {
+  min-height: 40px;
+  margin-top: 20px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--terracotta);
+  color: #fffdf8;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+#download-report-button:hover {
+  background: #9f5f46;
+  transform: translateY(-1px);
+}
+
+#download-report-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+#download-report-button[hidden] {
+  display: none;
 }
 
 @media (max-width: 600px) {

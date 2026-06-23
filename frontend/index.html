@@ -17,8 +17,9 @@
         aria-label="Toggle sidebar"
         aria-expanded="true"
     >
-        <i data-lucide="panel-left-close"></i>
+        <i data-lucide="columns-2"></i>
     </button>
+
     <aside class="sidebar">
         <div class="logo-section">
             <div class="logo-mark">
@@ -133,15 +134,18 @@
                 <p id="packet-count"></p>
 
                 <div id="summary-output"></div>
+
+                <button id="download-report-button" type="button" hidden>
+                    <i data-lucide="download"></i>
+                    <span>Download Report</span>
+                </button>
             </section>
         </section> 
     </main>
 
-    <script src="https://unpkg.com/lucide/dist/lucide.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <script src="/frontend/app.js"></script>
 
-    <script>
-        lucide.createIcons();
-    </script>
 </body>
 </html>
