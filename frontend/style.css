@@ -402,6 +402,58 @@ body {
   font-size: 25px;
 }
 
+.sidebar {
+  transition:
+    width 0.3s ease,
+    padding 0.3s ease,
+    transform 0.3s ease;
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 20px;
+  left: 220px;
+  z-index: 1000;
+
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+
+  background: var(--sidebar-surface);
+  color: var(--text-on-dark);
+  cursor: pointer;
+
+  display: grid;
+  place-items: center;
+
+  transition:
+    left 0.3s ease,
+    background-color 0.2s ease;
+}
+
+.sidebar-toggle:hover {
+  background: var(--forest);
+}
+
+.sidebar-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Applied to body by JavaScript */
+body.sidebar-hidden .sidebar {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  overflow: hidden;
+  border: 0;
+}
+
+body.sidebar-hidden .sidebar-toggle {
+  left: 16px;
+}
+
 @media (max-width: 600px) {
   .analysis-header {
     flex-direction: column;
@@ -428,5 +480,18 @@ body {
 
   .main-content {
     padding: 24px 18px;
+  }
+
+  .sidebar-toggle {
+  top: 14px;
+  left: 16px;
+  }
+
+  .sidebar {
+    padding-top: 72px;
+  }
+
+  body.sidebar-hidden .sidebar {
+    display: none;
   }
 }

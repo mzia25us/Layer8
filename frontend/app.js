@@ -8,6 +8,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const summaryOutput = document.getElementById("summary-output");
     const packetCount = document.getElementById("packet-count");
     const packetStat = document.getElementById("packet-stat");
+    const sidebarToggle = document.getElementById("sidebar-toggle");
+    const sidebar = document.querySelector(".sidebar");
+    
     // Helps us spot incorrect IDs in the HTML
     if (
         !fileInput ||
@@ -21,6 +24,25 @@ document.addEventListener("DOMContentLoaded", () => {
         console.error("Layer8 could not find one or more HTML elements.");
         return;
     }
+
+    sidebarToggle.addEventListener("click", () => {
+        const sidebarIsHidden = document.body.classList.toggle("sidebar-hidden");
+
+        sidebarToggle.setAttribute(
+            "aria-expanded",
+            (!sidebarIsHidden).toString()
+
+        );
+
+        const iconName = sidebarIsHidden
+            ? "panel-left-open"
+            : "panel-left-close";
+
+        sidebarToggle.innerHTML = 
+            `<i data-lucide="${iconName}"></i>`; 
+
+        lucide.createIcons();
+    });
 
     analyseButton.addEventListener("click", async () => {
         console.log("Analyse button was clicked");
