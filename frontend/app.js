@@ -13,9 +13,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const sidebarToggle = document.getElementById("sidebar-toggle");
     const sidebar = document.querySelector(".sidebar");
     const downloadReportButton = document.getElementById("download-report-button");
-    
+
+    const landingView = document.getElementById("landing-view");
+    const analyseAnotherButton = document.getElementById("analyse-another-button");
+    const continueCard = document.getElementById("continue-card");
+    const continueButton = document.getElementById("continue-button");
+    const continueDetails = document.getElementById("continue-details");
+
+    const latestReportKey = "layer8-latest-report";
+
     let latestReport = null;
-    // Helps us spot incorrect IDs in the HTML
+
     if (
         !fileInput ||
         !analyseButton ||
@@ -26,29 +34,82 @@ document.addEventListener("DOMContentLoaded", () => {
         !packetStat ||
         !sidebarToggle ||
         !sidebar ||
-        !downloadReportButton
+        !downloadReportButton ||
+        !landingView ||
+        !analyseAnotherButton ||
+        !continueCard ||
+        !continueButton ||
+        !continueDetails
     ) {
         console.error("Layer8 could not find one or more HTML elements.");
         return;
     }
 
+    const savedReport = localStorage.getItem(latestReportKey);
+
+    if (savedReport) {
+        const report = JSON.parse(savedReport);
+
+        continueDetails.textContent =
+            `${report.filename} • ${report.totalPackets} packets • ${report.createdAt}`;
+
+        continueCard.hidden = false;
+    }
+
+    function showReport(report) {
+        latestReport = report;
+
+        packetCount.textContent =
+            `Packets found: ${report.totalPackets}`;
+
+        packetStat.textContent = report.totalPackets;
+        summaryOutput.textContent = report.summary;
+
+        downloadReportButton.hidden = false;
+        resultsSection.hidden = false;
+
+        document.body.classList.add("report-mode");
+
+        lucide.createIcons();
+    }
+
+    function showLandingPage() {
+        document.body.classList.remove("report-mode");
+
+        resultsSection.hidden = true;
+        summaryOutput.textContent = "";
+        downloadReportButton.hidden = true;
+        statusMessage.textContent = "";
+    }
+
     sidebarToggle.addEventListener("click", () => {
-        const sidebarIsHidden = document.body.classList.toggle("sidebar-hidden");
+        const sidebarIsHidden =
+            document.body.classList.toggle("sidebar-hidden");
 
         sidebarToggle.setAttribute(
             "aria-expanded",
             (!sidebarIsHidden).toString()
-
         );
 
-        const iconName = sidebarIsHidden
-            ? "columns-2"
-            : "columns-2";
-
-        sidebarToggle.innerHTML = 
-            `<i data-lucide="${iconName}"></i>`; 
+        sidebarToggle.innerHTML =
+            `<i data-lucide="columns-2"></i>`;
 
         lucide.createIcons();
+    });
+
+    continueButton.addEventListener("click", () => {
+        const savedReport = localStorage.getItem(latestReportKey);
+
+        if (!savedReport) {
+            statusMessage.textContent = "No previous report was found.";
+            return;
+        }
+
+        showReport(JSON.parse(savedReport));
+    });
+
+    analyseAnotherButton.addEventListener("click", () => {
+        showLandingPage();
     });
 
     analyseButton.addEventListener("click", async () => {
@@ -67,7 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
         analyseButton.disabled = true;
         statusMessage.textContent =
             "Layer8 is reading the PCAP and creating your summary...";
-        resultsSection.hidden = true;
+
         summaryOutput.textContent = "";
         downloadReportButton.hidden = true;
         latestReport = null;
@@ -86,14 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error(data.detail || "Analysis failed.");
             }
 
-            packetCount.textContent =
-                "Packets found: " + data.total_packets;
-
-            packetStat.textContent = data.total_packets;
-
-            summaryOutput.textContent = data.summary;
-
-            latestReport = {
+            const report = {
                 filename: selectedFile.name,
                 totalPackets: data.total_packets,
                 protocolBreakdown: data.protocol_breakdown,
@@ -101,8 +155,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 createdAt: new Date().toLocaleString()
             };
 
-            downloadReportButton.hidden = false;
-            resultsSection.hidden = false;
+            localStorage.setItem(
+                latestReportKey,
+                JSON.stringify(report)
+            );
+
+            continueDetails.textContent =
+                `${report.filename} • ${report.totalPackets} packets • ${report.createdAt}`;
+
+            continueCard.hidden = false;
+
+            showReport(report);
+
             statusMessage.textContent = "Analysis complete.";
 
             console.log("Layer8 analysis finished.");
@@ -120,18 +184,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     downloadReportButton.addEventListener("click", () => {
         if (!latestReport) {
-            statusMessage.textContent = "No report available to download.";
+            statusMessage.textContent = "Please analyse a PCAP file first.";
             return;
         }
 
-        // Support both window.jsPDF and window.jspdf (umd)
-        const jsPDFCtor = window.jsPDF || (window.jspdf && window.jspdf.jsPDF);
-        if (!jsPDFCtor) {
-            statusMessage.textContent = "jsPDF library is not loaded.";
+        if (!window.jspdf) {
+            statusMessage.textContent =
+                "PDF library is missing. Check the jsPDF script in index.html.";
             return;
         }
 
-        const pdf = new jsPDFCtor();
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF();
 
         const pageWidth = pdf.internal.pageSize.getWidth();
         const margin = 16;
@@ -147,14 +211,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         pdf.setFont("helvetica", "normal");
         pdf.setFontSize(11);
-        pdf.text(`Report generated at ${latestReport.createdAt}`, margin, y);
+        pdf.text(`Generated: ${latestReport.createdAt}`, margin, y);
 
         y += 7;
-
         pdf.text(`File analysed: ${latestReport.filename}`, margin, y);
 
         y += 7;
-         pdf.text(`Packets found: ${latestReport.totalPackets}`, margin, y);
+        pdf.text(`Packets found: ${latestReport.totalPackets}`, margin, y);
 
         y += 10;
 
@@ -211,7 +274,5 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         pdf.save("layer8-pcap-analysis-report.pdf");
-
-        statusMessage.textContent = "PDF report downloaded.";
     });
 });

@@ -257,10 +257,6 @@ body {
   background:
     linear-gradient(rbga(223, 229, 220, 0.82), rgba(223, 229, 220, 0.82)),
     linear-gradient(135deg, var(--canvas-warm), var(--sage-soft));
-
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
 }
 
 .preview-card {
@@ -490,6 +486,229 @@ body.sidebar-hidden .sidebar-toggle {
 
 #download-report-button[hidden] {
   display: none;
+}
+
+.main-content {
+  flex: 1;
+  min-height: 100vh;
+  padding: 42px;
+  background:
+    linear-gradient(rgba(223, 229, 220, 0.82), rgba(223, 229, 220, 0.82)),
+    linear-gradient(135deg, var(--canvas-warm), var(--sage-soft));
+}
+
+.landing-view {
+  width: auto;
+  display: grid;
+  gap: 22px;
+}
+
+.hero-card,
+.report-view,
+.continue-card,
+.feature-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.hero-card {
+  padding: 34px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+}
+
+.hero-copy {
+  max-width: 620px;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--terracotta);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-card h2,
+.report-view h2 {
+  margin-bottom: 12px;
+  color: var(--forest-dark);
+  font-size: 34px;
+}
+
+.hero-card .upload-area {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+}
+
+.hero-card #analyse-button {
+  width: fit-content;
+}
+
+.feature-grid {
+  display: grid;
+  width: auto;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1em;
+}
+
+.feature-card {
+  padding: 20px;
+}
+
+.feature-card svg {
+  width: 24px;
+  height: 24px;
+  color: var(--terracotta);
+  margin-bottom: 14px;
+}
+
+.feature-card h3 {
+  margin-bottom: 8px;
+  color: var(--forest-dark);
+  font-size: 16px;
+}
+
+.feature-card p {
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.continue-card {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.continue-card h3 {
+  margin-bottom: 6px;
+  color: var(--forest-dark);
+}
+
+.continue-card p {
+  color: var(--ink-soft);
+}
+
+#continue-button,
+#analyse-another-button,
+#download-report-button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 7px;
+  color: #fffdf8;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+#continue-button,
+#download-report-button {
+  background: var(--terracotta);
+}
+
+#analyse-another-button {
+  background: var(--forest);
+}
+
+#continue-button:hover,
+#download-report-button:hover,
+#analyse-another-button:hover {
+  transform: translateY(-1px);
+}
+
+#continue-button svg,
+#analyse-another-button svg,
+#download-report-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+#download-report-button {
+  margin-top: 22px;
+}
+
+#download-report-button[hidden] {
+  display: none;
+}
+
+.report-view {
+  width: min(900px, 100%);
+  margin-left: auto;
+  padding: 34px;
+}
+
+.report-header {
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+#summary-output {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+body.report-mode .landing-view {
+  display: none;
+}
+
+body.report-mode .report-view {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .continue-card,
+  .report-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    padding: 24px 18px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card,
+  .report-view {
+    padding: 24px;
+  }
+
+  .hero-card h2,
+  .report-view h2 {
+    font-size: 28px;
+  }
 }
 
 @media (max-width: 600px) {
