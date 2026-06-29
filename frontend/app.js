@@ -158,6 +158,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 JSON.stringify(report)
             );
 
+            window.location.href = "/frontend/summary.html";
+
             continueDetails.textContent =
                 `${report.filename} • ${report.totalPackets} packets • ${report.createdAt}`;
 

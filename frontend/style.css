@@ -733,6 +733,7 @@ body.report-mode .report-view {
   border-radius: 8px;
   color: var(--ink);
   box-shadow: var(--shadow);
+  font-family: "Inter", sans-serif;
 }
 
 .things-worth-checking {
@@ -744,6 +745,7 @@ body.report-mode .report-view {
   border-radius: 8px;
   color: var(--ink);
   box-shadow: var(--shadow);
+  font-family: "Inter", sans-serif;
 }
 
 .suggested-next-steps{
@@ -756,6 +758,7 @@ body.report-mode .report-view {
   color: var(--ink);
   box-shadow: var(--shadow);
   border-top: 4px solid var(--dusty-blue);
+  font-family: "Inter", sans-serif;
 }
 
 .bottom-box {
@@ -768,6 +771,7 @@ body.report-mode .report-view {
   color: var(--ink);
   box-shadow: var(--shadow);
   border-top: 4px solid var(--forest);
+  font-family: "Inter", sans-serif;
 }
 
 .things-worth-checking {
@@ -790,6 +794,30 @@ body.report-mode .report-view {
   border-top: 4px solid var(--sage);
 }
 
+/*AI SUMMARY PAGE*/
+
+.report-tabs {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.report-tab {
+  padding: 10px 0;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.report-tab:hover {
+  color: var(--forest-dark);
+}
+
+.report-tab.active {
+  color: var(--terracotta);
+  border-bottom: 2px solid var(--terracotta);
+}
 
 @media (max-width: 900px) {
   .hero-card {
