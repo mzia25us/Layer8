@@ -675,6 +675,22 @@ body.report-mode .report-view {
   display: block;
 }
 
+.grid_container {
+  display: grid;
+  grid-template-columns: 300px 300px 300px;
+  grid-template-rows: 300px 300px 300px;
+  gap: 1em;
+}
+
+.item{
+  padding: 2em;
+  background-color: #b8c8b8;
+  color:#6f8790;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 20px;
+}
+
 @media (max-width: 900px) {
   .hero-card {
     grid-template-columns: 1fr;

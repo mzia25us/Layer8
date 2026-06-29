@@ -9,7 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const resultsSection = document.getElementById("results-section");
     const summaryOutput = document.getElementById("summary-output");
     const packetCount = document.getElementById("packet-count");
-    const packetStat = document.getElementById("packet-stat");
     const sidebarToggle = document.getElementById("sidebar-toggle");
     const sidebar = document.querySelector(".sidebar");
     const downloadReportButton = document.getElementById("download-report-button");
@@ -31,7 +30,6 @@ document.addEventListener("DOMContentLoaded", () => {
         !resultsSection ||
         !summaryOutput ||
         !packetCount ||
-        !packetStat ||
         !sidebarToggle ||
         !sidebar ||
         !downloadReportButton ||
@@ -62,7 +60,6 @@ document.addEventListener("DOMContentLoaded", () => {
         packetCount.textContent =
             `Packets found: ${report.totalPackets}`;
 
-        packetStat.textContent = report.totalPackets;
         summaryOutput.textContent = report.summary;
 
         downloadReportButton.hidden = false;
@@ -106,6 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         showReport(JSON.parse(savedReport));
+        
     });
 
     analyseAnotherButton.addEventListener("click", () => {
