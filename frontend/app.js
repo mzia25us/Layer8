@@ -150,6 +150,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 totalPackets: data.total_packets,
                 protocolBreakdown: data.protocol_breakdown,
                 summary: data.summary,
+                dnsRequests: data.dns_requests,
+                dnsResponses: data.dns_responses,
+                sampleDnsQueries: data.sample_dns_queries,
+                issuesFound: data.issues_found,
                 createdAt: new Date().toLocaleString()
             };
 

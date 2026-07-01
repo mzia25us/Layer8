@@ -10,12 +10,95 @@
 </head>
 
 <body>
-    <nav class="report-tabs">
-        <a class="report-tab active" href="/frontend/dashboard.html">
-            Stats
-        </a>
-    </nav>
+    <button
+        id="sidebar-toggle"
+        class="sidebar-toggle"
+        type="button"
+        aria-label="Toggle sidebar"
+        aria-expanded="true"
+    >
+        <i data-lucide="columns-2"></i>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-mark">
+                <div class="logo-layer"></div>
+                <div class="logo-layer"></div>
+                <div class="logo-layer"></div>
+            </div>
+        
+
+            <div class="logo-text">
+                <h1>Layer<span>8</span></h1>
+                <p>Understand Your Traffic.</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#" class="nav-item">
+                <i data-lucide="home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="#" class="nav-item active">
+                <i data-lucide="chart-no-axes-column"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="newspaper"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="book-open"></i>
+                <span>Glossary</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="bottom-area">
+            <div class="help-card">
+                <h3>New here?</h3>
+                <p>
+                    Layer8 helps you make sense of PCAP files with plain English explanations. 
+                </p>
+
+                <button>
+                    <i data-lucide="book-open"></i>
+                    <span>Learn More</span>
+                </button>
+            </div>
+
+            <div class="theme-row">
+                <i data-lucide="sun"></i>
+
+                <button class="theme-switch" aria-label="Toggle Theme">
+                    <span></span>
+                </button>
+
+                <i data-lucide="moon"></i>
+            </div>
+
+            <p class="copyright">© 2026 Layer8. All rights reserved.</p>
+        </div>
+    </aside>
+
     <main class="main-content">
+        <nav class="report-tabs">
+            <a class="report-tab active" href="/frontend/summary.html">
+                Overview
+            </a>
+            
+            <a class="report-tab" href="/frontend/dashboard.html">
+                Stats
+            </a>
+        </nav>
         <section class="summary-card">
             <h1>AI Summary</h1>
             <p id="report-name"></p>
@@ -24,6 +107,9 @@
         </section>
     </main>
 
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <script src="/frontend/summary.js"></script>
+
 </body>
 </html>

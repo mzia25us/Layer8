@@ -77,6 +77,13 @@ def analyse_pcap(file_path):
 
             ip_conversations[(src, dst)] += 1
 
+    issues_found = 0
+
+    if dns_requests > 0 and dns_responses == 0:
+        issues_found += 1
+
+    if len(ip_conversations) > 10:
+        issues_found += 1
 
     findings = {
         "total_packets": len(packets),
@@ -93,7 +100,8 @@ def analyse_pcap(file_path):
 
         "dns_requests": dns_requests,
         "dns_responses": dns_responses,
-        "sample_dns_queries": dns_queries[:5]
+        "sample_dns_queries": dns_queries[:5],
+        "issues_found": issues_found,
     }
 
     return findings
@@ -173,6 +181,10 @@ async def analyse_file(file: UploadFile = File(...)):
             "summary": summary,
             "total_packets": findings["total_packets"],
             "protocol_breakdown": findings["protocol_breakdown"],
+            "dns_requests": findings["dns_requests"],
+            "dns_responses": findings["dns_responses"],
+            "sample_dns_queries": findings["sample_dns_queries"],
+            "issues_found": findings["issues_found"],
         }
 
     except Exception as error:

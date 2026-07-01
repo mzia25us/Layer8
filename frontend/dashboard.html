@@ -10,7 +10,7 @@
     <script src="https://unpkg.com/lucide/dist/lucide.min.js"></script>
 </head>
 
-<body>
+<body class="sidebar-hidden">
     <button
         id="sidebar-toggle"
         class="sidebar-toggle"
@@ -91,20 +91,76 @@
     </aside>
 
     <main class="main-content">
+        <nav class="file-name-tab">
+            <h1 class="report-name-tab">Report Name Example</h1>
+        </nav>
+
+        <nav class="report-tabs">
+            <a class="report-tab" href="/frontend/summary.html">
+                Overview
+            </a>
+            <a class="report-tab active" href="/frontend/dashboard.html">
+                Stats
+            </a>
+        </nav>
+        
         <section class="stats-container">
             <div class="stats-grid-container">
-                <div id="total-packets" class="stat-card">Total Packets</div>
-                <div id="top-protocol" class="stat-card">Top Protocol</div>
-                <div id="dns-activity" class="stat-card">DNS Activity</div>
-                <div id="issues-found" class="stat-card">Issues Found</div>
-                
-                <div class="things-worth-checking">Things Worth Checking</div>
-                <div class="suggested-next-steps">Suggested Next Steps</div>
-                
-                <div id="protocol-breakdown" class="bottom-box">Protocol Breakdown</div>
-                <div id="top-conversations" class="bottom-box">Top Conversations</div>
-                <div id="dns-queries" class="bottom-box">DNS Queries</div>
+                <div id="total-packets" class="stat-card stat-values">
+                    <div class="stat-card-content">
+                        <i data-lucide="credit-card"></i>
+                    </div>
 
+                    <span>Total Packets</span>
+                    <h1 id="total-packets-value" class="report-value">0</h1>
+                </div>
+            
+            
+                <div id="top-protocol" class="stat-card stat-values">
+                    <i data-lucide="medal"></i> 
+                    <span>Top Protocol</span>
+                    <h1 id="top-protocol-value" class="report-value">None</h1>
+                </div>
+
+                <div id="dns-activity" class="stat-card stat-values">
+                    <i data-lucide="activity"></i> 
+                    <span>DNS Activity</span>
+                    <h1 id="dns-activity-value" class="report-value">
+                        <p>Requests: 0</p>
+                        <p>Responses: 0</p>
+                    </h1>
+                </div>
+
+                <div id="issues-found" class="stat-card stat-values">
+                    <i data-lucide="circle-alert"></i> 
+                    <span>Issues Found</span>
+                    <h1 id="issues-found-value" class="report-value">0</h1>
+                </div>
+                
+                <div class="things-worth-checking">
+                    <i data-lucide="shield-check"></i>
+                    <span>Things Worth Checking</span>
+                </div>
+
+                <div class="suggested-next-steps">
+                    <i data-lucide="sprout"></i>
+                    <span>Suggested Next Steps</span>
+                </div>
+
+                <div id="protocol-breakdown" class="bottom-box">
+                    <i data-lucide="folder-tree"></i>
+                    <span>Protocol Breakdown</span>
+                </div>
+                
+                <div id="top-conversations" class="bottom-box">
+                    <i data-lucide="ribbon"></i>
+                    <span>Top Conversations</span>
+                </div>
+
+                <div id="dns-queries" class="bottom-box">
+                    <i data-lucide="circle-question-mark"></i>
+                    <span>DNS Queries</span>
+                </div>
             </div>
         </section>
     </main>
