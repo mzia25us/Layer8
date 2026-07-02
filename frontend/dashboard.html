@@ -102,6 +102,9 @@
             <a class="report-tab active" href="/frontend/dashboard.html">
                 Stats
             </a>
+            <a class="report-tab">
+                Timeline
+            </a>
         </nav>
         
         <section class="stats-container">
@@ -153,8 +156,26 @@
                 </div>
                 
                 <div id="top-conversations" class="bottom-box">
-                    <i data-lucide="ribbon"></i>
-                    <span>Top Conversations</span>
+                    <div class="box-heading">
+                        <i data-lucide="ribbon"></i>
+                        <span>Top Conversations</span>
+                    </div>
+
+                    <table class="conversations-table">
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Destination</th>
+                                <th>Packets</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="top-conversations-body">
+                            <tr>
+                                <td colspan="3">No conversations found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
 
                 <div id="dns-queries" class="bottom-box">

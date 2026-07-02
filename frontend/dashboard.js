@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const dnsActivityValue = document.getElementById("dns-activity-value");
         const issuesFoundValue = document.getElementById("issues-found-value");
         const reportName = document.querySelector(".report-name-tab");
+        const topConversationsBody = document.getElementById("top-conversations-body");
 
         totalPacketsValue.textContent = report.totalPackets;
         const protocols = Object.entries(report.protocolBreakdown);
@@ -37,6 +38,28 @@ document.addEventListener("DOMContentLoaded", () => {
             <p>Responses: ${report.dnsResponses || 0}</p>
         `;
 
+        topConversationsBody.innerHTML = "";
+
+        const conversations = report.topConversations || [];
+
+        if (conversations.length === 0) {
+            topConversationsBody.innerHTML = `
+                <tr>
+                    <td colspan="3">No conversations found.</td>
+                </tr>
+            `;
+        } else {
+            conversations.forEach((conversation) => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${conversation.source}</td>
+                    <td>${conversation.destination}</td>
+                    <td>${conversation.packet_count}</td>
+                `;
+                topConversationsBody.appendChild(row);
+            });
+        }
     }
 
     sidebarToggle.addEventListener("click", () => {

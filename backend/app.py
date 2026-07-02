@@ -185,6 +185,7 @@ async def analyse_file(file: UploadFile = File(...)):
             "dns_responses": findings["dns_responses"],
             "sample_dns_queries": findings["sample_dns_queries"],
             "issues_found": findings["issues_found"],
+            "top_conversations": findings["top_conversations"],
         }
 
     except Exception as error:

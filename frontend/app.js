@@ -154,6 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 dnsResponses: data.dns_responses,
                 sampleDnsQueries: data.sample_dns_queries,
                 issuesFound: data.issues_found,
+                topConversations: data.top_conversations,
                 createdAt: new Date().toLocaleString()
             };
 

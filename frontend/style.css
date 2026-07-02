@@ -859,6 +859,10 @@ body.report-mode .report-view {
   color: var(--ink);
 }
 
+#top-conversations {
+  display: block;
+}
+
 .things-worth-checking {
   border-top: 4px solid var(--sidebar-deep);
 }
@@ -912,6 +916,34 @@ body.report-mode .report-view {
   font-size: 20px;
 }
 
+.box-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.conversations-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.conversations-table th,
+.conversations-table td {
+  padding: 12px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.conversations-table th {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.conversations-table td {
+  color: var(--ink);
+}
 /*AI SUMMARY PAGE*/
 
 .report-tabs {
