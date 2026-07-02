@@ -82,6 +82,30 @@ document.addEventListener("DOMContentLoaded", () => {
                 ]
             }
         })
+
+        const dnsQueriesBody = document.getElementById("dns-queries-body");
+
+        dnsQueriesBody.innerHTML = "";
+
+        const dnsQueries = report.sampleDNSQueries || [];
+
+        if (dnsQueries.length === 0) {
+            dnsQueriesBody.innerHTML = `
+                <tr>
+                    <td>No DNS queries found.</td>
+                </tr>
+            `;
+        } else {
+            dnsQueries.forEach((query) => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${query}</td>
+                `;
+                
+                dnsQueriesBody.appendChild(row);
+            });
+        }
     }
 
     sidebarToggle.addEventListener("click", () => {
