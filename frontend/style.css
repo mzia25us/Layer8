@@ -859,6 +859,10 @@ body.report-mode .report-view {
   color: var(--ink);
 }
 
+#protocol-breakdown {
+  display: block;
+}
+
 #top-conversations {
   display: block;
 }

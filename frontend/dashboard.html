@@ -151,8 +151,12 @@
                 </div>
 
                 <div id="protocol-breakdown" class="bottom-box">
-                    <i data-lucide="folder-tree"></i>
-                    <span>Protocol Breakdown</span>
+                    <div class="box-heading">
+                        <i data-lucide="folder-tree"></i>
+                        <span>Protocol Breakdown</span>
+                    </div>
+
+                    <canvas id="protocol-chart"></canvas>
                 </div>
                 
                 <div id="top-conversations" class="bottom-box">
@@ -188,6 +192,7 @@
 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="/frontend/dashboard.js"></script>
 
 </body>

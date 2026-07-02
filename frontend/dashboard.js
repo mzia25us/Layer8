@@ -60,6 +60,28 @@ document.addEventListener("DOMContentLoaded", () => {
                 topConversationsBody.appendChild(row);
             });
         }
+
+        const protocolChart = document.getElementById("protocol-chart");
+        const protocolBreakdown = report.protocolBreakdown || {};
+
+        new Chart(protocolChart,{
+            type: "doughnut",
+            data: {
+                labels: Object.keys(protocolBreakdown),
+                datasets: [
+                    {
+                        data: Object.values(protocolBreakdown),
+                        backgroundColor: [
+                            "#6f4fd8",
+                            "#2f9ae0",
+                            "#65b88f",
+                            "#e3a73b",
+                            "#d95f76"
+                        ]
+                    }
+                ]
+            }
+        })
     }
 
     sidebarToggle.addEventListener("click", () => {
