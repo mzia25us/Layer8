@@ -975,6 +975,26 @@ body.report-mode .report-view {
 .dns-queries-table td {
   color: var(--ink);
 }
+
+.insight-list {
+  margin: 18px 0 0;
+  padding-left: 22px;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.insight-list li {
+  margin-bottom: 10px;
+}
+
+.things-worth-checking {
+  display: block;
+}
+
+.suggested-next-steps {
+  display: block;
+}
+
 /*AI SUMMARY PAGE*/
 
 .report-tabs {

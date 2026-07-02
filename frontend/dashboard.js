@@ -102,10 +102,44 @@ document.addEventListener("DOMContentLoaded", () => {
                 row.innerHTML = `
                     <td>${query}</td>
                 `;
-                
+
                 dnsQueriesBody.appendChild(row);
             });
         }
+
+        const checksList = document.getElementById("things-worth-checking-list");
+        const nextStepsList = document.getElementById("suggested-next-steps-list");
+
+        const checks = [];
+        const nextSteps = [];
+
+        if (report.dnsRequests > 0 && report.dnsResponses === 0) {
+            checks.push("DNS requests were found, but no responses were seen.");
+            nextSteps.push("Check whether DNS resolution was failing during the capture.");
+        }
+
+        if (report.topConversations && report.topConversations.length > 0) {
+            const topConversation = report.topConversations[0];
+
+            checks.push(
+                `Most traffic was between ${topConversation.source} and ${topConversation.destination}.`
+            );
+
+            nextSteps.push("Inspect the top conversation more closely in Wireshark.");
+        }
+
+        if (report.issuesFound === 0) {
+            checks.push("No obvious issues were detected from the basic checks.");
+            nextSteps.push("Review the protocol breakdown and DNS queries for extra context.");
+        }
+
+        checksList.innerHTML = checks
+            .map((check) => `<li>${check}</li>`)
+            .join("");
+
+        nextStepsList.innerHTML = nextSteps
+            .map((step) => `<li>${step}</li>`)
+            .join("");
     }
 
     sidebarToggle.addEventListener("click", () => {
