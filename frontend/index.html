@@ -94,24 +94,33 @@
         <section id="landing-view" class="landing-view">
             <section class="hero-card">
                 <div class="hero-copy">
-                    
-                    
-                    <h2>Analyse a PCAP file</h2>
-                    
+                    <h2>Welcome to Layer8</h2>
+
                     <p>
-                        Upload a packet capture file and Layer8 will explain the traffic
-                        in plain English.
+                        Understand packet captures with beginner-friendly explanations, dashboard insights and clear next steps.
                     </p>
                 </div>
                 
-                <div class="upload-area">
-                    <label for="pcap-file">Choose a .pcap file</label>
-                    
+                <div class="upload-panel">
+                    <i data-lucide="upload-cloud"></i>
+
+                    <h3>Upload your PCAP file</h3>
+
+                    <p>
+                        Choose a .pcap file and Layer8 will explain what it finds.
+                    </p>
+
+                    <label class="upload-button" for="pcap-file">Choose file</label>
+
                     <input
-                    type="file"
-                    id="pcap-file"
-                    accept=".pcap"
+                        type="file"
+                        id="pcap-file"
+                        accept=".pcap"
                     />
+
+                    <p class="upload-note">
+                        Your file is used only to generate the report.
+                    </p>
                 </div>
                 
                 <button id="analyse-button" type="button">
@@ -121,16 +130,45 @@
                 <p id="status-message"></p>
             </section>
 
-            <section id="continue-card" class="continue-card" hidden>
+            <section class="feature-grid">
+                <article class="feature-card">
+                    <i data-lucide="shield-check"></i>
+                    <h3>Plain-English Summary</h3>
+                    <p>Layer8 explains packet findings without heavy jargon.</p>
+                </article>
+
+                <article class="feature-card">
+                    <i data-lucide="chart-pie"></i>
+                    <h3>Dashboard Insights</h3>
+                    <p>See protocols, conversations, DNS activity and issues clearly.</p>
+                </article>
+
+                <article class="feature-card">
+                    <i data-lucide="book-open"></i>
+                    <h3>Learn As You Go</h3>
+                    <p>Use the report to understand what each finding means.</p>
+                </article>
+
+                <article class="feature-card">
+                    <i data-lucide="download"></i>
+                    <h3>Export Your Report</h3>
+                    <p>Save a PDF report for later reference or sharing.</p>
+                </article>
+            </section>
+
+            <section id="continue-card" class="continue-card">
                 <div>
-                    <p class="eyebrow">Continue where you left off</p>
-                    <h3 id="continue-title">Previous report available</h3>
-                    <p id="continue-details"></p>
+                    <p class="eyebrow">New to packet captures?</p>
+                    <h3 id="continue-title">Don't know what a PCAP file is?</h3>
+                    <p id="continue-details">
+                        Check out our glossary to learn more about packet captures and how to use Layer8.
+                    </p>
                 </div>
-                <button id="continue-button" type="button">
-                    <i data-lucide="history"></i>
-                    <span>Open last report</span>
-                </button>
+
+                <a id="continue-button" class="help-link-button" type="button">
+                    <i data-lucide="book-open"></i>
+                    <span>Open Glossary</span>
+                </a>
             </section>
         </section>
         
