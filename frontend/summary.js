@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .then((report) => {
             document.getElementById("report-name").textContent = report.filename;
             document.getElementById("report-date").textContent = report.created_at;
-            document.getElementById("summary-output").textContent = report.summary;
+            renderSummarySections(report.summary);
         })
         .catch((error) => {
             console.error("Summary page error:", error);
@@ -54,4 +54,31 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("summary-output").textContent =
                 "Layer8 could not load this saved report.";
         });
+
+function renderSummarySections(summaryText) {
+    const sections = summaryText.split(/\n(?=\d+\.\s)/);
+
+    const icons = ["sparkles", "search", "leaf", "shield-check", "sprout"];
+
+    summaryOutput.innerHTML = sections.map((section, index) => {
+        const lines = section.trim().split("\n");
+        const title = lines[0].replace(/^\d+\.\s*/, "");
+        const body = lines.slice(1).join("\n");
+
+        return `
+            <article class="summary-section">
+                <div class="section-icon">
+                    <i data-lucide="${icons[index] || "circle"}"></i>
+                </div>
+
+                <div>
+                    <h2>${title}</h2>
+                    <p>${body}</p>
+                </div>
+            </article>
+        `;
+    }).join("");
+
+    lucide.createIcons();
+}
 });

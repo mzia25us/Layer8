@@ -1095,6 +1095,94 @@ body.report-mode .report-view {
   border-bottom: 2px solid var(--terracotta);
 }
 
+.summary-card {
+    max-width: 1080px;
+    margin: 56px auto;
+    padding: 34px 38px;
+    background: rgba(250, 247, 239, 0.92);
+    border: 1px solid rgba(55, 75, 60, 0.18);
+    border-radius: 18px;
+    box-shadow: 0 18px 45px rgba(39, 55, 44, 0.18);
+}
+
+.summary-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.summary-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e8ecdf;
+    border: 1px solid #bac7b4;
+    color: #28483c;
+}
+
+.summary-card h1 {
+    margin: 0;
+    font-size: 42px;
+    color: #24463a;
+}
+
+.summary-meta {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.summary-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: #eef0e6;
+    border: 1px solid #d8dccf;
+    border-radius: 6px;
+    color: #29483e;
+}
+
+.summary-divider {
+    height: 1px;
+    margin: 26px 0;
+    background: #d8d2c3;
+}
+
+.summary-section {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid #ddd6c7;
+}
+
+.section-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e9eddf;
+    color: #24463a;
+}
+
+.summary-section h2 {
+    margin: 0 0 8px;
+    color: #24463a;
+    font-size: 24px;
+}
+
+.summary-section p {
+    margin: 0;
+    color: #333b38;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
 @media (max-width: 900px) {
   .hero-card {
     grid-template-columns: 1fr;

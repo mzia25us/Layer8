@@ -165,6 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             window.location.href = `/frontend/summary.html?id=${data.report_id}`;
             return;
+            
             continueDetails.textContent =
                 `${report.filename} • ${report.totalPackets} packets • ${report.createdAt}`;
 

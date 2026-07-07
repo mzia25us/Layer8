@@ -22,7 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const topProtocolValue = document.getElementById("top-protocol-value");
         const dnsActivityValue = document.getElementById("dns-activity-value");
         const issuesFoundValue = document.getElementById("issues-found-value");
-        const reportName = document.querySelector(".report-name-tab");
         const topConversationsBody = document.getElementById("top-conversations-body");
 
         totalPacketsValue.textContent = report.totalPackets;
@@ -30,7 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
         protocols.sort((a, b) => b[1] - a[1]);
         const topProtocol = protocols[0];
 
-        reportName.textContent = report.filename;
         issuesFoundValue.textContent = report.issuesFound || 0;
         topProtocolValue.textContent = topProtocol[0];
         dnsActivityValue.innerHTML = `
