@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const sidebarToggle = document.getElementById("sidebar-toggle");
     const sidebar = document.querySelector(".sidebar");
+    const summaryOutput = document.getElementById("summary-output");
 
     if (!sidebarToggle || !sidebar) {
         console.error("Summary page could not find the sidebar elements.");
@@ -28,6 +29,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const params = new URLSearchParams(window.location.search);
     const reportId = params.get("id");
+
+    const statsTab = document.querySelector('a[href="/frontend/dashboard.html"]');
+
+    if (statsTab && reportId) {
+        statsTab.href = `/frontend/dashboard.html?id=${reportId}`;
+    }
 
     if (!reportId) {
         document.getElementById("summary-output").textContent =
