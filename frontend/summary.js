@@ -26,15 +26,32 @@ document.addEventListener("DOMContentLoaded", () => {
         lucide.createIcons();
     });
 
-    const savedReport = localStorage.getItem("layer8-latest-report");
+    const params = new URLSearchParams(window.location.search);
+    const reportId = params.get("id");
 
-    if (!savedReport) {
+    if (!reportId) {
+        document.getElementById("summary-output").textContent =
+            "No report ID was found in the URL.";
         return;
     }
 
-    const report = JSON.parse(savedReport);
+    fetch(`/reports/${reportId}`)
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error("Report could not be loaded.");
+            }
 
-    document.getElementById("report-name").textContent = report.filename;
-    document.getElementById("report-date").textContent = report.createdAt;
-    document.getElementById("summary-output").textContent = report.summary;
+            return response.json();
+        })
+        .then((report) => {
+            document.getElementById("report-name").textContent = report.filename;
+            document.getElementById("report-date").textContent = report.created_at;
+            document.getElementById("summary-output").textContent = report.summary;
+        })
+        .catch((error) => {
+            console.error("Summary page error:", error);
+
+            document.getElementById("summary-output").textContent =
+                "Layer8 could not load this saved report.";
+        });
 });

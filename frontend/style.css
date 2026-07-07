@@ -1008,6 +1008,7 @@ body.report-mode .report-view {
   width: 100%;
   border-collapse: collapse;
   font-size: 15px;
+  table-layout: fixed;
 }
 
 .conversations-table th,

@@ -4,8 +4,11 @@
 # cd C:\Users\mzia2\Layer8\backend
 # python -m uvicorn app:app --reload
 import os
+import json
 import tempfile
 from collections import Counter
+from datetime import datetime
+from database import create_database, save_report, get_report
 
 import ollama
 from pathlib import Path
@@ -17,6 +20,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 app = FastAPI()
+create_database()
 
 # Go from backend/app.py up to Layer8, then into frontend
 PROJECT_FOLDER = Path(__file__).resolve().parent.parent
@@ -177,7 +181,23 @@ async def analyse_file(file: UploadFile = File(...)):
 
         summary = generate_ai_summary(findings)
 
+        created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+        report_id = save_report(
+            file.filename,
+            created_at,
+            findings["total_packets"],
+            json.dumps(findings["protocol_breakdown"]),
+            findings["dns_requests"],
+            findings["dns_responses"],
+            json.dumps(findings["sample_dns_queries"]),
+            findings["issues_found"],
+            json.dumps(findings["top_conversations"]),
+            summary
+        )
+
         return{
+            "report_id": report_id,
             "summary": summary,
             "total_packets": findings["total_packets"],
             "protocol_breakdown": findings["protocol_breakdown"],
@@ -198,3 +218,27 @@ async def analyse_file(file: UploadFile = File(...)):
     finally:
         if temp_path and os.path.exists(temp_path):
             os.remove(temp_path)
+
+@app.get("/reports/{report_id}")
+def read_report(report_id: int):
+    report = get_report(report_id)
+
+    if report is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Report not found."  
+        )
+    
+    return {
+        "report_id": report["id"],
+        "filename": report["filename"],
+        "created_at": report["created_at"],
+        "total_packets": report["total_packets"],
+        "protocol_breakdown": json.loads(report["protocol_breakdown"]),
+        "dns_requests": report["dns_requests"],
+        "dns_responses": report["dns_responses"],
+        "sample_dns_queries": json.loads(report["sample_dns_queries"]),
+        "issues_found": report["issues_found"],
+        "top_conversations": json.loads(report["top_conversations"]),
+        "summary": report["summary"],
+    }

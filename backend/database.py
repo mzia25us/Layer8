@@ -1,0 +1,90 @@
+import sqlite3
+from pathlib import Path
+
+
+DATABASE_PATH = Path(__file__).resolve().parent / "layer8.db"
+
+
+def create_database():
+    connection = sqlite3.connect(DATABASE_PATH)
+
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS reports (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            filename TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            total_packets INTEGER NOT NULL,
+            protocol_breakdown TEXT NOT NULL,
+            dns_requests INTEGER NOT NULL,
+            dns_responses INTEGER NOT NULL,
+            sample_dns_queries TEXT NOT NULL,
+            issues_found INTEGER NOT NULL,
+            top_conversations TEXT NOT NULL,
+            summary TEXT NOT NULL
+        )
+    """)
+
+    connection.commit()
+    connection.close()
+
+def save_report(
+        filename, 
+        created_at,
+        total_packets,
+        protocol_breakdown,
+        dns_requests,
+        dns_responses,
+        sample_dns_queries,
+        issues_found,
+        top_conversations,
+        summary
+):
+    connection = sqlite3.connect(DATABASE_PATH)
+
+    cursor = connection.execute("""
+        INSERT INTO reports (
+            filename,
+            created_at,
+            total_packets,
+            protocol_breakdown,
+            dns_requests,
+            dns_responses,
+            sample_dns_queries,
+            issues_found,
+            top_conversations,
+            summary
+        ) 
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """, (
+        filename,
+        created_at,
+        total_packets,
+        protocol_breakdown,
+        dns_requests,
+        dns_responses,
+        sample_dns_queries,
+        issues_found,
+        top_conversations,
+        summary
+    ))
+
+    connection.commit()
+
+    report_id = cursor.lastrowid #this means give me the ID of the row last inserted.
+    connection.close()
+    return report_id
+
+def get_report(report_id):
+    connection = sqlite3.connect(DATABASE_PATH)
+
+    connection.row_factory = sqlite3.Row
+
+    report = connection.execute("""
+        SELECT * FROM reports WHERE id = ?
+    """, (report_id,)).fetchone()
+
+    connection.close()
+
+    return report
+
+create_database()
