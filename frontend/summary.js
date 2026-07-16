@@ -63,29 +63,87 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
 function renderSummarySections(summaryText) {
-    const sections = summaryText.split(/\n(?=\d+\.\s)/);
+    const summaryOutput = document.getElementById("summary-output");
 
-    const icons = ["sparkles", "search", "leaf", "shield-check", "sprout"];
+    const icons = {
+        "Quick Summary": "sparkles",
+        "What Was Detected": "search",
+        "Why It Matters": "leaf",
+        "Things Worth Checking": "shield-check",
+        "Suggested Next Steps": "sprout"
+    };
 
-    summaryOutput.innerHTML = sections.map((section, index) => {
-        const lines = section.trim().split("\n");
-        const title = lines[0].replace(/^\d+\.\s*/, "");
-        const body = lines.slice(1).join("\n");
+    const cleanText = summaryText
+        .replace(/\*\*/g, "")
+        .replace(/\r/g, "")
+        .trim();
 
-        return `
+    const sectionPattern =
+        /(Quick Summary|What was detected|Why it matters|Things worth checking|Suggested next steps)/gi;
+
+    const parts = cleanText
+        .split(sectionPattern)
+        .map((part) => part.trim())
+        .filter(Boolean);
+
+    let html = "";
+
+    for (let i = 0; i < parts.length; i += 2) {
+        const title = parts[i];
+        const body = parts[i + 1] || "";
+        const normalTitle = title
+            .toLowerCase()
+            .replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+        const bodyLines = body
+            .split("\n")
+            .map((line) => line.trim())
+
+            .filter(Boolean);
+
+        let bodyHtml = "";
+        let listIsOpen = false;
+
+        bodyLines.forEach((line) => {
+            const isBullet = line.startsWith("*") || line.startsWith("-");
+
+            if (isBullet) {
+                if (!listIsOpen) {
+                    bodyHtml += "<ul>";
+                    listIsOpen = true;
+                }
+
+                bodyHtml += `<li>${line.replace(/^[-*]\s*/, "")}</li>`;
+                return;
+            }
+
+            if (listIsOpen) {
+                bodyHtml += "</ul>";
+                listIsOpen = false;
+            }
+
+            bodyHtml += `<p>${line}</p>`;
+        });
+
+        if (listIsOpen) {
+            bodyHtml += "</ul>";
+        }
+
+        html += `
             <article class="summary-section">
                 <div class="section-icon">
-                    <i data-lucide="${icons[index] || "circle"}"></i>
+                    <i data-lucide="${icons[normalTitle] || "circle"}"></i>
                 </div>
 
-                <div>
-                    <h2>${title}</h2>
-                    <p>${body}</p>
+                <div class="summary-section-content">
+                    <h2>${normalTitle}</h2>
+                    ${bodyHtml}
                 </div>
             </article>
         `;
-    }).join("");
+    }
 
+    summaryOutput.innerHTML = html;
     lucide.createIcons();
 }
 });
