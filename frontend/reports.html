@@ -3,25 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/frontend/style.css">
     <title>Layer8 | Reports</title>
 </head>
-<body>
-    <h1>Reports</h1>
-    <p>Revisit your saved packet capture analyses.</p>
+<body class="sidebar-hidden">
+    <button
+        id="sidebar-toggle"
+        class="sidebar-toggle"
+        type="button"
+        aria-label="Toggle sidebar"
+        aria-expanded="false"
+    >
+        <i data-lucide="columns-2"></i>
+    </button>
 
-    <table>
-        <thead>
-            <tr>
-                <th scope="col">Filename</th>
-                <th scope="col">Analysed on</th>
-                <th scope="col">Packets</th>
-                <th scope="col">Action</th>
-            </tr>
-        </thead>
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-mark">
+                <div class="logo-layer"></div>
+                <div class="logo-layer"></div>
+                <div class="logo-layer"></div>
+            </div>
+        
 
-        <tbody id="reports-body">
-        </tbody>
-    </table>
+            <div class="logo-text">
+                <h1>Layer<span>8</span></h1>
+                <p>Understand Your Traffic.</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="/frontend/index.html" class="nav-item">
+                <i data-lucide="home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="chart-no-axes-column"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/frontend/reports.html" class="nav-item active">
+                <i data-lucide="newspaper"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="book-open"></i>
+                <span>Glossary</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="bottom-area">
+            <div class="help-card">
+                <h3>New here?</h3>
+                <p>
+                    Layer8 helps you make sense of PCAP files with plain English explanations. 
+                </p>
+
+                <button>
+                    <i data-lucide="book-open"></i>
+                    <span>Learn More</span>
+                </button>
+            </div>
+
+            <div class="theme-row">
+                <i data-lucide="sun"></i>
+
+                <button class="theme-switch" aria-label="Toggle Theme">
+                    <span></span>
+                </button>
+
+                <i data-lucide="moon"></i>
+            </div>
+
+            <p class="copyright">© 2026 Layer8. All rights reserved.</p>
+        </div>
+    </aside>
+
+    <main class="main-content reports-page">
+        <section class="reports-card">
+            <header class="reports-toolbar">
+                <div>
+                    <h1>Reports</h1>
+                    <p>Revisit your saved packet capture analyses.</p>
+                </div>
+
+                <div class="reports-search">
+                    <input type="text" id="report-search" placeholder="Search by filename...">
+                </div>
+            </header>
+            
+            <table class="reports-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Filename</th>
+                        <th scope="col">Analysed on</th>
+                        <th scope="col">Packets</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                
+                <tbody id="reports-body">
+
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <script src="/frontend/reports.js"></script>
+
 </body>
 </html>
