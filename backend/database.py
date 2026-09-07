@@ -87,4 +87,17 @@ def get_report(report_id):
 
     return report
 
+def get_reports():
+    connection = sqlite3.connect(DATABASE_PATH) #opens connection to database
+    connection.row_factory = sqlite3.Row #access columns by name
+
+    reports = connection.execute("""
+        SELECT id,filename, created_at, total_packets
+        FROM reports
+        ORDER BY created_at DESC, id DESC
+    """).fetchall() #retrieves all matching rows.
+
+    connection.close() #close database
+    return [dict(report) for report in reports] #converts row into py dict for backend.
+
 create_database()

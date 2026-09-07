@@ -8,7 +8,7 @@ import json
 import tempfile
 from collections import Counter
 from datetime import datetime
-from database import create_database, save_report, get_report
+from database import create_database, save_report, get_report, get_reports
 
 import ollama
 from pathlib import Path
@@ -218,6 +218,10 @@ async def analyse_file(file: UploadFile = File(...)):
     finally:
         if temp_path and os.path.exists(temp_path):
             os.remove(temp_path)
+
+@app.get("/reports")
+def read_reports():
+    return get_reports()
 
 @app.get("/reports/{report_id}")
 def read_report(report_id: int):
