@@ -8,13 +8,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const params = new URLSearchParams(window.location.search);
     const reportId = params.get("id");  
-    const timelineTab = document.querySelector(
-        'a[href="/frontend/timeline.html"]'
-    );
-
-    if (timelineTab && reportId) {
-        timelineTab.href =
-            `/frontend/timeline.html?id=${encodeURIComponent(reportId)}`;
+    if (reportId) {
+        document.querySelectorAll(".report-tab").forEach((tab) => {
+            const url = new URL(tab.href);
+            url.searchParams.set("id", reportId);
+            tab.href = url.href;
+        });
     }
 
     const overviewTab = document.querySelector('a[href="/frontend/summary.html"]');
