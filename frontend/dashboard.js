@@ -7,7 +7,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const sidebar = document.querySelector(".sidebar");
 
     const params = new URLSearchParams(window.location.search);
-    const reportId = params.get("id");
+    const reportId = params.get("id");  
+    const timelineTab = document.querySelector(
+        'a[href="/frontend/timeline.html"]'
+    );
+
+    if (timelineTab && reportId) {
+        timelineTab.href =
+            `/frontend/timeline.html?id=${encodeURIComponent(reportId)}`;
+    }
 
     const overviewTab = document.querySelector('a[href="/frontend/summary.html"]');
 

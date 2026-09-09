@@ -29,6 +29,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const params = new URLSearchParams(window.location.search);
     const reportId = params.get("id");
+    const timelineTab = document.querySelector(
+        'a[href="/frontend/timeline.html"]'
+    );
+
+    if (timelineTab && reportId) {
+        timelineTab.href =
+            `/frontend/timeline.html?id=${encodeURIComponent(reportId)}`;
+    }
 
     const statsTab = document.querySelector('a[href="/frontend/dashboard.html"]');
 
@@ -78,14 +86,29 @@ function renderSummarySections(summaryText) {
         .replace(/\r/g, "")
         .trim();
 
-    const sectionPattern =
+    /*const sectionPattern =
         /(Quick Summary|What was detected|Why it matters|Things worth checking|Suggested next steps)/gi;
 
     const parts = cleanText
         .split(sectionPattern)
         .map((part) => part.trim())
         .filter(Boolean);
+    */
+    const sectionPattern =
+        /^[ \t]*(?:\d+[.)][ \t]*)?(Quick summary|What was detected|Why it matters|Things worth checking|Suggested next steps)[ \t]*:?[ \t]*$/gim;
 
+    const headings = [...cleanText.matchAll(sectionPattern)];
+
+    // Build heading/body pairs, skipping any introduction before them.
+    const parts = headings.flatMap((heading, index) => {
+        const bodyStart = heading.index + heading[0].length;
+        const bodyEnd = headings[index + 1]?.index ?? cleanText.length;
+
+        return [
+            heading[1].trim(),
+            cleanText.slice(bodyStart, bodyEnd).trim()
+        ];
+});   
     let html = "";
 
     for (let i = 0; i < parts.length; i += 2) {

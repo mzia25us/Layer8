@@ -37,17 +37,12 @@
         </div>
 
         <nav class="nav-menu">
-            <a href="#" class="nav-item">
+            <a href="/frontend/index.html" class="nav-item">
                 <i data-lucide="home"></i>
                 <span>Home</span>
             </a>
 
-            <a href="#" class="nav-item active">
-                <i data-lucide="chart-no-axes-column"></i>
-                <span>Dashboard</span>
-            </a>
-
-            <a href="#" class="nav-item">
+            <a href="/frontend/reports.html" class="nav-item">
                 <i data-lucide="newspaper"></i>
                 <span>Reports</span>
             </a>
@@ -89,11 +84,73 @@
             <p class="copyright">© 2026 Layer8. All rights reserved.</p>
         </div>
     </aside>
+    <main class="main-content timeline-page">
+        <nav class="report-tabs" aria-label="Report sections">
+            <a class="report-tab" href="/frontend/summary.html">
+                Overview
+            </a>
+
+            <a class="report-tab" href="/frontend/dashboard.html">
+                Stats
+            </a>
+
+            <a class="report-tab active"
+            href="/frontend/timeline.html"
+            aria-current="page">
+                Timeline
+            </a>
+        </nav>
+
+        <section class="timeline-card">
+            <header class="timeline-heading">
+                <p class="eyebrow">Capture activity</p>
+                <h1>Traffic over time</h1>
+                <p id="timeline-filename">Loading report...</p>
+            </header>
+
+            <div class="timeline-metrics">
+                <div>
+                    <span>Capture duration</span>
+                    <strong id="timeline-duration">—</strong>
+                </div>
+
+                <div>
+                    <span>Total packets</span>
+                    <strong id="timeline-total">—</strong>
+                </div>
+
+                <div>
+                    <span>Time interval</span>
+                    <strong id="timeline-interval">—</strong>
+                </div>
+            </div>
+
+            <p id="timeline-status" role="status">
+                Loading timeline...
+            </p>
+
+            <div id="timeline-chart-container"
+                class="timeline-chart-container"
+                hidden>
+                <canvas
+                    id="timeline-chart"
+                    role="img"
+                    aria-label="Packet counts over time">
+                </canvas>
+            </div>
+
+            <p class="timeline-note">
+                Time is measured from the start of the capture.
+                Higher counts show busier intervals, not necessarily problems.
+            </p>
+        </section>
+    </main>
+
 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="/frontend/dashboard.js"></script>
+    <script src="/frontend/timeline.js"></script>
 
 </body>
 </html>

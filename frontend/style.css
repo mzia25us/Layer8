@@ -1367,6 +1367,98 @@ body.report-mode .report-view {
   }
 }
 
+/*Timeline Styling*/
+/* Capture timeline */
+
+.timeline-page {
+  min-width: 0;
+}
+
+.timeline-card {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--forest);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.timeline-heading h1 {
+  margin-bottom: 8px;
+  color: var(--forest-dark);
+  font-size: 32px;
+}
+
+#timeline-filename {
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.timeline-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.timeline-metrics > div {
+  padding: 18px;
+  background: var(--surface-muted);
+  border-radius: 8px;
+}
+
+.timeline-metrics span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.timeline-metrics strong {
+  color: var(--forest-dark);
+  font-size: 24px;
+}
+
+.timeline-chart-container {
+  position: relative;
+  height: 360px;
+}
+
+#timeline-status,
+.timeline-note {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.timeline-note {
+  margin-top: 20px;
+}
+
+@media (max-width: 760px) {
+  .timeline-card {
+    padding: 20px;
+  }
+
+  .timeline-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-chart-container {
+    height: 280px;
+  }
+}
+
+.timeline-page .timeline-card {
+  max-width: none;
+}
+
+.timeline-page .timeline-chart-container {
+  position: relative;
+  height: clamp(320px, 60vh, 720px);
+}
 @media (max-width: 900px) {
   .hero-card {
     grid-template-columns: 1fr;

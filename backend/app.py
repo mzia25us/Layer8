@@ -6,6 +6,7 @@
 import os
 import json
 import tempfile
+import math
 from collections import Counter
 from datetime import datetime
 from database import create_database, save_report, get_report, get_reports
@@ -36,6 +37,46 @@ app.mount(
 @app.get("/")
 def home():
     return FileResponse(str(FRONTEND_FOLDER / "index.html"))
+def build_timeline(packets):
+    if len(packets) == 0:
+        return {
+            "start_timestamp": None,
+            "end_timestamp": None,
+            "duration_seconds": 0,
+            "interval_seconds": 1,
+            "points": []
+        }
+
+    timestamps = [float(packet.time) for packet in packets]
+
+    start = min(timestamps)
+    end = max(timestamps)
+    duration = end - start
+
+    interval = max(1, math.ceil(duration / 120))
+
+    counts = Counter(
+        int((timestamp - start) // interval)
+        for timestamp in timestamps
+    )
+
+    last_interval = int(duration // interval)
+
+    points = [
+        {
+            "elapsed_seconds": index * interval,
+            "packet_count": counts.get(index, 0)
+        }
+        for index in range(last_interval + 1)
+    ]
+
+    return {
+        "start_timestamp": start,
+        "end_timestamp": end,
+        "duration_seconds": duration,
+        "interval_seconds": interval,
+        "points": points
+    }
 
 def analyse_pcap(file_path):
     packets = rdpcap(file_path)
@@ -91,6 +132,7 @@ def analyse_pcap(file_path):
 
     findings = {
         "total_packets": len(packets),
+        "timeline": build_timeline(packets),
         "protocol_breakdown": dict(protocol_counts),
         "top_conversations": [
             {
@@ -105,7 +147,7 @@ def analyse_pcap(file_path):
         "dns_requests": dns_requests,
         "dns_responses": dns_responses,
         "sample_dns_queries": dns_queries[:5],
-        "issues_found": issues_found,
+        "issues_found": issues_found
     }
 
     return findings
@@ -193,7 +235,8 @@ async def analyse_file(file: UploadFile = File(...)):
             json.dumps(findings["sample_dns_queries"]),
             findings["issues_found"],
             json.dumps(findings["top_conversations"]),
-            summary
+            summary,
+            json.dumps(findings["timeline"])
         )
 
         return{
@@ -245,4 +288,9 @@ def read_report(report_id: int):
         "issues_found": report["issues_found"],
         "top_conversations": json.loads(report["top_conversations"]),
         "summary": report["summary"],
+        "timeline": (
+            json.loads(report["timeline"])
+            if report["timeline"] is not None
+            else None
+        ),
     }

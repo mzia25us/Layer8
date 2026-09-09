@@ -24,8 +24,17 @@ def create_database():
         )
     """)
 
+    columns = {
+        row[1]
+        for row in connection.execute("PRAGMA table_info(reports)")
+    }
+
+    if "timeline" not in columns:
+        connection.execute("ALTER TABLE reports ADD COLUMN timeline TEXT")
+
     connection.commit()
     connection.close()
+
 
 def save_report(
         filename, 
@@ -37,7 +46,8 @@ def save_report(
         sample_dns_queries,
         issues_found,
         top_conversations,
-        summary
+        summary,
+        timeline    
 ):
     connection = sqlite3.connect(DATABASE_PATH)
 
@@ -52,9 +62,10 @@ def save_report(
             sample_dns_queries,
             issues_found,
             top_conversations,
-            summary
+            summary,
+            timeline
         ) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         filename,
         created_at,
@@ -65,7 +76,8 @@ def save_report(
         sample_dns_queries,
         issues_found,
         top_conversations,
-        summary
+        summary,
+        timeline
     ))
 
     connection.commit()
