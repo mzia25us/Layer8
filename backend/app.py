@@ -14,7 +14,7 @@ from database import create_database, save_report, get_report, get_reports
 import ollama
 from pathlib import Path
 # scapy functions used for PCAP parsing
-from scapy.all import rdpcap, TCP, UDP, ARP, DNS, IP
+from scapy.all import rdpcap, TCP, UDP, ARP, DNS, IP, ICMP
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse
@@ -60,12 +60,36 @@ def build_timeline(packets):
         for timestamp in timestamps
     )
 
+    protocol_layers = {
+        "TCP": TCP,
+        "UDP": UDP,
+        "DNS": DNS,
+        "ARP": ARP,
+        "ICMP": ICMP
+    }
+
+    protocol_counts = {
+        name: Counter()
+        for name in protocol_layers
+    }
+
+    for packet in packets:
+        bucket = int((float(packet.time) - start) // interval)
+
+        for name, layer in protocol_layers.items():
+            if packet.haslayer(layer):
+                protocol_counts[name][bucket] += 1   
+
     last_interval = int(duration // interval)
 
     points = [
         {
             "elapsed_seconds": index * interval,
-            "packet_count": counts.get(index, 0)
+            "packet_count": counts.get(index, 0),
+            "protocols": {
+                name: bucket_counts.get(index, 0)
+                for name, bucket_counts in protocol_counts.items()
+            }
         }
         for index in range(last_interval + 1)
     ]

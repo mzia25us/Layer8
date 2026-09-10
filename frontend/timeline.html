@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Layer8 | Timeline</title>
 
-    <link rel="icon" type="image" href="/frontend/favicon.png">
-    <link rel="stylesheet" href="/frontend/style.css"/>
-    <script src="https://unpkg.com/lucide/dist/lucide.min.js"></script>
+    <link rel="icon" type="image/png" href="/frontend/favicon.png">
+    <link rel="stylesheet" href="/frontend/style.css">
 </head>
 
 <body class="sidebar-hidden">
@@ -16,19 +16,19 @@
         class="sidebar-toggle"
         type="button"
         aria-label="Toggle sidebar"
-        aria-expanded="true"
+        aria-expanded="false"
+        aria-controls="site-sidebar"
     >
         <i data-lucide="columns-2"></i>
     </button>
 
-    <aside class="sidebar">
+    <aside id="site-sidebar" class="sidebar">
         <div class="logo-section">
             <div class="logo-mark">
                 <div class="logo-layer"></div>
                 <div class="logo-layer"></div>
                 <div class="logo-layer"></div>
             </div>
-        
 
             <div class="logo-text">
                 <h1>Layer<span>8</span></h1>
@@ -36,13 +36,13 @@
             </div>
         </div>
 
-        <nav class="nav-menu">
+        <nav class="nav-menu" aria-label="Main navigation">
             <a href="/frontend/index.html" class="nav-item">
                 <i data-lucide="home"></i>
                 <span>Home</span>
             </a>
 
-            <a href="/frontend/reports.html" class="nav-item">
+            <a href="/frontend/reports.html" class="nav-item active">
                 <i data-lucide="newspaper"></i>
                 <span>Reports</span>
             </a>
@@ -61,11 +61,13 @@
         <div class="bottom-area">
             <div class="help-card">
                 <h3>New here?</h3>
+
                 <p>
-                    Layer8 helps you make sense of PCAP files with plain English explanations. 
+                    Layer8 helps you make sense of PCAP files
+                    with plain English explanations.
                 </p>
 
-                <button>
+                <button type="button">
                     <i data-lucide="book-open"></i>
                     <span>Learn More</span>
                 </button>
@@ -74,16 +76,23 @@
             <div class="theme-row">
                 <i data-lucide="sun"></i>
 
-                <button class="theme-switch" aria-label="Toggle Theme">
+                <button
+                    class="theme-switch"
+                    type="button"
+                    aria-label="Toggle theme"
+                >
                     <span></span>
                 </button>
 
                 <i data-lucide="moon"></i>
             </div>
 
-            <p class="copyright">© 2026 Layer8. All rights reserved.</p>
+            <p class="copyright">
+                © 2026 Layer8. All rights reserved.
+            </p>
         </div>
     </aside>
+
     <main class="main-content timeline-page">
         <nav class="report-tabs" aria-label="Report sections">
             <a class="report-tab" href="/frontend/summary.html">
@@ -94,9 +103,11 @@
                 Stats
             </a>
 
-            <a class="report-tab active"
-            href="/frontend/timeline.html"
-            aria-current="page">
+            <a
+                class="report-tab active"
+                href="/frontend/timeline.html"
+                aria-current="page"
+            >
                 Timeline
             </a>
         </nav>
@@ -129,14 +140,50 @@
                 Loading timeline...
             </p>
 
-            <div id="timeline-chart-container"
-                class="timeline-chart-container"
-                hidden>
-                <canvas
-                    id="timeline-chart"
-                    role="img"
-                    aria-label="Packet counts over time">
-                </canvas>
+            <div
+                id="timeline-workspace"
+                class="timeline-workspace"
+                hidden
+            >
+                <div
+                    class="timeline-view-menu"
+                    role="group"
+                    aria-label="Chart view"
+                >
+                    <button
+                        id="view-all"
+                        type="button"
+                        aria-pressed="true"
+                    >
+                        All traffic
+                    </button>
+
+                    <button
+                        id="view-protocols"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Protocols
+                    </button>
+                </div>
+
+                <div class="timeline-plot">
+                    <p id="timeline-view-description">
+                        Total captured packets in each time interval.
+                    </p>
+
+                    <div
+                        id="timeline-chart-container"
+                        class="timeline-chart-container"
+                        hidden
+                    >
+                        <canvas
+                            id="timeline-chart"
+                            role="img"
+                            aria-label="Packet counts over time"
+                        ></canvas>
+                    </div>
+                </div>
             </div>
 
             <p class="timeline-note">
@@ -146,11 +193,8 @@
         </section>
     </main>
 
-
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="/frontend/timeline.js"></script>
-
 </body>
 </html>
