@@ -10,7 +10,16 @@
     <link rel="stylesheet" href="/frontend/style.css">
 </head>
 
-<body class="glossary-body">
+<body class="glossary-body sidebar-hidden">
+    <button
+        id="sidebar-toggle"
+        class="sidebar-toggle"
+        type="button"
+        aria-label="Toggle sidebar"
+        aria-expanded="false"
+    >
+        <i data-lucide="columns-2"></i>
+    </button>
     <aside class="sidebar">
         <div class="logo-section">
             <div class="logo-mark">
@@ -43,6 +52,11 @@
             >
                 <i data-lucide="book-open"></i>
                 <span>Glossary</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
             </a>
         </nav>
 
@@ -95,6 +109,34 @@
             ></section>
         </div>
     </main>
+
+    <dialog
+        id="glossary-dialog"
+        class="glossary-dialog"
+        aria-labelledby="glossary-dialog-title"
+        aria-describedby="glossary-dialog-context"
+    >
+        <div class="glossary-dialog-top">
+            <p class="eyebrow">In Layer8</p>
+
+            <button
+                id="glossary-dialog-close"
+                class="glossary-dialog-close"
+                type="button"
+                autofocus
+            >
+                Close
+            </button>
+        </div>
+
+        <h2 id="glossary-dialog-title"></h2>
+        <p id="glossary-dialog-fullname"></p>
+
+        <div class="glossary-dialog-explanation">
+            <h3>Understanding your report</h3>
+            <p id="glossary-dialog-context"></p>
+        </div>
+    </dialog>
 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <script src="/frontend/glossary.js"></script>
