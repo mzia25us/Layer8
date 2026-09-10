@@ -1,0 +1,243 @@
+[
+    {
+        "id": "ip",
+        "term": "IP",
+        "fullName": "Internet Protocol",
+        "definition": "A network-layer protocol used to address and carry packets between networks. IP itself does not guarantee delivery.",
+        "inLayer8": "IP addresses help identify the sources and destinations visible in your capture. An address does not necessarily identify a particular person or device.",
+        "keywords": ["address", "routing", "ipv4", "ipv6", "network"]
+    },
+    {
+        "id": "ipv4",
+        "term": "IPv4",
+        "fullName": "Internet Protocol Version 4",
+        "definition": "A version of IP that uses 32-bit addresses, usually written as four numbers separated by dots, such as 192.168.1.10.",
+        "inLayer8": "IPv4 source and destination addresses show where a packet came from and where it is addressed, as seen at the capture point.",
+        "keywords": ["ip", "address", "32-bit", "dotted decimal"]
+    },
+    {
+        "id": "ipv6",
+        "term": "IPv6",
+        "fullName": "Internet Protocol Version 6",
+        "definition": "A version of IP that uses 128-bit addresses, written using hexadecimal digits and colons, such as 2001:db8::1.",
+        "inLayer8": "A capture can contain both IPv4 and IPv6 traffic. IPv6 traffic is normal even when you mainly use IPv4 addresses.",
+        "keywords": ["ip", "address", "128-bit", "hexadecimal"]
+    },
+    {
+        "id": "mac-address",
+        "term": "MAC Address",
+        "fullName": "Media Access Control Address",
+        "definition": "A link-layer address used by technologies such as Ethernet and Wi-Fi to identify interfaces on a local network.",
+        "inLayer8": "For traffic sent through a router, the destination MAC address may identify the next-hop router rather than the final destination device.",
+        "keywords": ["ethernet", "interface", "hardware address", "local network"]
+    },
+    {
+        "id": "ethernet",
+        "term": "Ethernet",
+        "fullName": "",
+        "definition": "A family of networking technologies commonly used for wired local networks. Ethernet carries data in frames.",
+        "inLayer8": "Many captures contain Ethernet frames, but captures from other interfaces may use different link-layer formats.",
+        "keywords": ["wired", "lan", "frame", "mac"]
+    },
+    {
+        "id": "frame",
+        "term": "Frame",
+        "fullName": "",
+        "definition": "A link-layer unit of data that carries information across a network link. An Ethernet frame commonly contains an IP packet.",
+        "inLayer8": "Capture records are often called packets even when they include an entire link-layer frame.",
+        "keywords": ["link layer", "ethernet", "encapsulation", "packet"]
+    },
+    {
+        "id": "arp",
+        "term": "ARP",
+        "fullName": "Address Resolution Protocol",
+        "definition": "A protocol used to find the link-layer address, usually a MAC address, associated with an IPv4 address on the local network.",
+        "inLayer8": "ARP requests and replies are normal local-network traffic. Repeated requests without visible replies can warrant investigation, but the capture may be incomplete.",
+        "keywords": ["ipv4", "mac", "resolution", "local network"]
+    },
+    {
+        "id": "icmp",
+        "term": "ICMP",
+        "fullName": "Internet Control Message Protocol",
+        "definition": "A protocol that carries network error reports and diagnostic messages. Ping uses ICMP Echo Request and Echo Reply messages.",
+        "inLayer8": "ICMP traffic can include routine diagnostics or reports that a destination could not be reached. Its presence alone does not indicate a fault.",
+        "keywords": ["ping", "diagnostic", "error", "unreachable"]
+    },
+    {
+        "id": "port",
+        "term": "Port",
+        "fullName": "",
+        "definition": "A numbered identifier used by transport protocols such as TCP and UDP to distinguish communication endpoints on a host.",
+        "inLayer8": "Port numbers can suggest a service, such as HTTPS on port 443, but they do not prove which application generated the traffic.",
+        "keywords": ["tcp", "udp", "service", "application", "endpoint"]
+    },
+    {
+        "id": "source-address",
+        "term": "Source Address",
+        "fullName": "",
+        "definition": "An address in a packet or frame that identifies its stated sender at a particular network layer.",
+        "inLayer8": "The source IP address reflects the packet at the capture point. Address translation or spoofing can prevent it from identifying the original sender.",
+        "keywords": ["sender", "origin", "ip", "mac", "src"]
+    },
+    {
+        "id": "destination-address",
+        "term": "Destination Address",
+        "fullName": "",
+        "definition": "An address in a packet or frame that identifies its intended recipient or recipient group at a particular network layer.",
+        "inLayer8": "A destination address shows where traffic is addressed, but does not prove that it arrived or that an application accepted it.",
+        "keywords": ["recipient", "target", "ip", "mac", "dst"]
+    },
+    {
+        "id": "payload",
+        "term": "Payload",
+        "fullName": "",
+        "definition": "The data carried by a protocol, separate from that protocol's own control information. It can include another protocol's header and data.",
+        "inLayer8": "Captured payloads may contain application data, but encryption or capture truncation can make that data unreadable or unavailable.",
+        "keywords": ["content", "application data", "body", "encapsulation"]
+    },
+    {
+        "id": "header",
+        "term": "Header",
+        "fullName": "",
+        "definition": "Control information at the beginning of a protocol's data unit, containing fields such as addresses, lengths or flags.",
+        "inLayer8": "One captured packet can contain several headers, such as Ethernet, IPv4 and TCP. This is why protocol counts can overlap.",
+        "keywords": ["fields", "metadata", "flags", "encapsulation"]
+    },
+    {
+        "id": "tcp-handshake",
+        "term": "TCP Handshake",
+        "fullName": "TCP Three-Way Handshake",
+        "definition": "The usual process for establishing a TCP connection: one endpoint sends SYN, the other replies with SYN-ACK, and the first sends ACK.",
+        "inLayer8": "A missing handshake does not necessarily mean a connection failed. Recording may have started after the connection was established.",
+        "keywords": ["syn", "syn-ack", "ack", "connection", "establishment"]
+    },
+    {
+        "id": "tcp-flags",
+        "term": "TCP Flags",
+        "fullName": "",
+        "definition": "Control bits in a TCP header that describe how a segment should be handled. Examples include SYN, ACK, FIN and RST.",
+        "inLayer8": "Flags help explain connection setup, acknowledgements and closure. Multiple flags can appear in the same TCP packet.",
+        "keywords": ["syn", "ack", "fin", "rst", "control"]
+    },
+    {
+        "id": "tcp-retransmission",
+        "term": "TCP Retransmission",
+        "fullName": "",
+        "definition": "The resending of TCP data when the sender infers that earlier data may not have arrived, often because of missing acknowledgements.",
+        "inLayer8": "Retransmissions can suggest loss or delay, but incomplete captures and packet ordering can make apparent retransmissions difficult to interpret.",
+        "keywords": ["retry", "resend", "loss", "acknowledgement", "timeout"]
+    },
+    {
+        "id": "tcp-reset",
+        "term": "TCP Reset",
+        "fullName": "",
+        "definition": "A TCP segment with the RST flag set, used to abruptly end a connection or reject traffic for a connection that does not exist.",
+        "inLayer8": "A reset can result from a closed port, application behaviour or a network device. It does not automatically indicate an attack.",
+        "keywords": ["rst", "connection", "closed port", "rejected"]
+    },
+    {
+        "id": "latency",
+        "term": "Latency",
+        "fullName": "",
+        "definition": "The time taken for data to travel or for an operation to receive a response. Its meaning depends on the measurement being used.",
+        "inLayer8": "A gap between captured packets is not automatically network latency. It can also include application processing or time spent waiting to send.",
+        "keywords": ["delay", "response time", "timing", "performance"]
+    },
+    {
+        "id": "rtt",
+        "term": "RTT",
+        "fullName": "Round-Trip Time",
+        "definition": "The elapsed time for a message to travel to another endpoint and for a corresponding response to return.",
+        "inLayer8": "RTT estimates depend on the capture location and the packets being matched. They do not directly measure one-way delay.",
+        "keywords": ["latency", "delay", "response", "round trip"]
+    },
+    {
+        "id": "packet-loss",
+        "term": "Packet Loss",
+        "fullName": "",
+        "definition": "A condition in which packets sent across a network fail to reach their intended destination.",
+        "inLayer8": "Missing packets in a capture do not necessarily prove network loss. The recording process may have dropped or excluded packets.",
+        "keywords": ["dropped", "missing", "retransmission", "delivery"]
+    },
+    {
+        "id": "bandwidth",
+        "term": "Bandwidth",
+        "fullName": "",
+        "definition": "The data-carrying capacity of a network link, usually expressed in bits per second.",
+        "inLayer8": "A capture shows observed traffic, not the link's maximum capacity. Packet counts alone cannot establish bandwidth.",
+        "keywords": ["capacity", "bits per second", "bps", "link speed"]
+    },
+    {
+        "id": "throughput",
+        "term": "Throughput",
+        "fullName": "",
+        "definition": "The rate at which data is transferred over a measured interval, usually expressed in bits or bytes per second.",
+        "inLayer8": "A throughput figure depends on which bytes and time interval are counted. Captured traffic may include headers and retransmissions.",
+        "keywords": ["transfer rate", "traffic volume", "bytes", "performance"]
+    },
+    {
+        "id": "flow",
+        "term": "Flow",
+        "fullName": "Network Flow",
+        "definition": "A group of related packets, commonly identified by source IP, destination IP, source port, destination port and transport protocol.",
+        "inLayer8": "Flows help group traffic into related exchanges. Some analysis methods treat each direction separately, while others combine both directions.",
+        "keywords": ["conversation", "connection", "five-tuple", "session"]
+    },
+    {
+        "id": "timestamp",
+        "term": "Timestamp",
+        "fullName": "",
+        "definition": "A recorded time associated with an event, such as when a packet was observed by a capture system.",
+        "inLayer8": "Packet timestamps help establish timing and order. Their accuracy depends on the capture system's clock and recording method.",
+        "keywords": ["time", "arrival", "ordering", "capture clock"]
+    },
+    {
+        "id": "capture-filter",
+        "term": "Capture Filter",
+        "fullName": "",
+        "definition": "A rule applied during packet capture to select which packets are recorded.",
+        "inLayer8": "Traffic excluded by a capture filter is absent from the uploaded file and cannot be recovered by analysing that file.",
+        "keywords": ["recording", "include", "exclude", "bpf"]
+    },
+    {
+        "id": "snaplen",
+        "term": "Snaplen",
+        "fullName": "Snapshot Length",
+        "definition": "The maximum number of bytes recorded from each packet. Packets longer than this limit are truncated in the capture.",
+        "inLayer8": "A truncated record may contain enough data to identify a protocol while omitting some payload. Capture truncation does not mean the network packet was damaged.",
+        "keywords": ["truncation", "capture length", "bytes", "packet size"]
+    },
+    {
+        "id": "pcapng",
+        "term": "PCAPNG",
+        "fullName": "PCAP Next Generation",
+        "definition": "A packet-capture file format that supports richer metadata than traditional PCAP, including information about multiple capture interfaces.",
+        "inLayer8": "PCAPNG files may include interface details and comments. Which information appears in a report depends on the parser and analysis features.",
+        "keywords": ["file", "capture", "metadata", "interface"]
+    },
+    {
+        "id": "tls",
+        "term": "TLS",
+        "fullName": "Transport Layer Security",
+        "definition": "A protocol that protects application communications using encryption, integrity checks and authentication.",
+        "inLayer8": "Encrypted traffic can still expose addresses, timing and packet sizes, while application content is generally unreadable without suitable decryption secrets.",
+        "keywords": ["encryption", "certificate", "https", "security"]
+    },
+    {
+        "id": "dhcp",
+        "term": "DHCP",
+        "fullName": "Dynamic Host Configuration Protocol",
+        "definition": "A protocol used to provide devices with network configuration, such as an IP address, subnet mask, default gateway and DNS servers.",
+        "inLayer8": "DHCP traffic can show a device requesting or renewing its configuration. No DHCP traffic may simply mean its lease was obtained before recording began.",
+        "keywords": ["lease", "ip address", "configuration", "gateway", "dns"]
+    },
+    {
+        "id": "nat",
+        "term": "NAT",
+        "fullName": "Network Address Translation",
+        "definition": "A process that rewrites IP addresses as traffic passes through a network device. Some forms also rewrite transport-layer port numbers.",
+        "inLayer8": "A capture taken before translation can show different addresses from one taken after it. Multiple devices may share one public IP address.",
+        "keywords": ["translation", "private ip", "public ip", "router", "pat"]
+    }
+
+]

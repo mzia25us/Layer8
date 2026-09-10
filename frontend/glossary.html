@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Layer8 | Glossary</title>
+
+    <link rel="icon" type="image/png" href="/frontend/favicon.png">
+    <link rel="stylesheet" href="/frontend/style.css">
+</head>
+
+<body class="glossary-body">
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-mark">
+                <div class="logo-layer"></div>
+                <div class="logo-layer"></div>
+                <div class="logo-layer"></div>
+            </div>
+
+            <div class="logo-text">
+                <h1>Layer<span>8</span></h1>
+                <p>Understand Your Traffic.</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu" aria-label="Main navigation">
+            <a href="/frontend/index.html" class="nav-item">
+                <i data-lucide="home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="/frontend/reports.html" class="nav-item">
+                <i data-lucide="newspaper"></i>
+                <span>Reports</span>
+            </a>
+
+            <a
+                href="/frontend/glossary.html"
+                class="nav-item active"
+                aria-current="page"
+            >
+                <i data-lucide="book-open"></i>
+                <span>Glossary</span>
+            </a>
+        </nav>
+
+        <div class="bottom-area">
+            <p class="copyright">
+                © 2026 Layer8. All rights reserved.
+            </p>
+        </div>
+    </aside>
+
+    <main class="main-content glossary-page">
+        <div class="glossary-shell">
+            <header class="glossary-heading">
+                <p class="eyebrow">The Layer8 dictionary</p>
+                <h1>Understand the terminology.</h1>
+                <p>
+                    Clear definitions, useful context, and explanations
+                    that connect to your capture.
+                </p>
+            </header>
+
+            <section class="glossary-search-panel" aria-label="Search glossary">
+                <label for="glossary-search">Find a networking term</label>
+
+                <div class="glossary-search-field">
+                    <i data-lucide="search" aria-hidden="true"></i>
+
+                    <input
+                        id="glossary-search"
+                        type="search"
+                        placeholder="Try TCP, domain, or capture..."
+                        aria-controls="glossary-results"
+                        disabled
+                    >
+                </div>
+
+                <div class="glossary-search-footer">
+                    <p id="glossary-status" role="status">
+                        Loading definitions...
+                    </p>
+
+                    <span>Alphabetical · A–Z</span>
+                </div>
+            </section>
+
+            <section
+                id="glossary-results"
+                class="glossary-results"
+                aria-label="Networking definitions"
+            ></section>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="/frontend/glossary.js"></script>
+</body>
+</html>
