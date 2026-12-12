@@ -52,11 +52,6 @@
                 <i data-lucide="book-open"></i>
                 <span>Glossary</span>
             </a>
-
-            <a href="#" class="nav-item">
-                <i data-lucide="settings"></i>
-                <span>Settings</span>
-            </a>
         </nav>
 
         <div class="bottom-area">
@@ -66,7 +61,7 @@
                     Layer8 helps you make sense of PCAP files with plain English explanations. 
                 </p>
 
-                <button>
+                <button type="button" onclick="window.location.href='/frontend/glossary.html'">
                     <i data-lucide="book-open"></i>
                     <span>Learn More</span>
                 </button>
@@ -161,33 +156,11 @@
                     </p>
                 </div>
 
-                <a id="continue-button" class="help-link-button" type="button">
+                <a id="continue-button" class="help-link-button" href="/frontend/glossary.html">
                     <i data-lucide="book-open"></i>
                     <span>Open Glossary</span>
                 </a>
             </section>
-        </section>
-        
-        <section id="results-section" class="report-view" hidden>
-            <div class="report-header">
-                <div>
-                    <p class="eyebrow">Layer8 report</p>
-                    <h2>PCAP analysis summary</h2>
-                    <p id="packet-count"></p>
-                </div>
-                
-                <button id="analyse-another-button" type="button">
-                    <i data-lucide="arrow-left"></i>
-                    <span>Analyse another file</span>
-                </button>
-            </div>
-            
-            <div id="summary-output"></div>
-            
-            <button id="download-report-button" type="button" hidden>
-                <i data-lucide="download"></i>
-                <span>Download PDF report</span>
-            </button>
         </section>
     </main>
 

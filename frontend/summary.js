@@ -1,11 +1,15 @@
 console.log("summary.js file is loading");
 
 document.addEventListener("DOMContentLoaded", () => {
+
     lucide.createIcons();
 
     const sidebarToggle = document.getElementById("sidebar-toggle");
     const sidebar = document.querySelector(".sidebar");
     const summaryOutput = document.getElementById("summary-output");
+    const downloadReportButton = document.getElementById("download-report-button");
+
+    let currentReport = null;
 
     if (!sidebarToggle || !sidebar) {
         console.error("Summary page could not find the sidebar elements.");
@@ -57,8 +61,11 @@ document.addEventListener("DOMContentLoaded", () => {
             return response.json();
         })
         .then((report) => {
+            currentReport = report;
+
             document.getElementById("report-name").textContent = report.filename;
             document.getElementById("report-date").textContent = report.created_at;
+
             renderSummarySections(report.summary);
         })
         .catch((error) => {
@@ -163,6 +170,208 @@ function renderSummarySections(summaryText) {
             </article>
         `;
     }
+
+    downloadReportButton.addEventListener("click", () => {
+        if (!currentReport) {
+            console.error("No report loaded.");
+            return;
+        }
+        if (!window.jspdf) {
+            console.error("jsPDF library missing.");
+            return;
+        }
+        
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF();
+        
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const margin = 16;
+        const textWidth = pageWidth - margin * 2;
+        
+        let y = 18;
+        
+        function checkPageBreak() {
+            if (y > 280) {
+                pdf.addPage();
+                y = 18;
+            }
+        }
+        
+        function addSection(title) {
+            checkPageBreak();
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(14);
+            pdf.text(title, margin, y);
+            y += 8;
+            
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(11);
+        }
+        
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(22);
+        pdf.text("Layer8 PCAP Analysis Report", margin, y);
+        
+        y += 12;
+        
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(11);
+        
+        pdf.text(
+            `Generated: ${currentReport.created_at}`,
+            margin,
+            
+            y
+        );
+        
+        y += 7;
+        
+        pdf.text(
+            `File analysed: ${currentReport.filename}`,
+            margin,
+            y
+        );
+        
+        y += 7;
+        
+        pdf.text(
+            `Packets found: ${currentReport.total_packets}`,
+            margin,
+            y
+        );
+        
+        y += 12;
+        
+        addSection("Protocol Breakdown");
+        
+        const protocols = currentReport.protocol_breakdown;
+        
+        if (protocols && Object.keys(protocols).length > 0) {
+            
+            Object.entries(protocols).forEach(([protocol, count]) => {
+                checkPageBreak();
+                
+                pdf.text(
+                    `${protocol}: ${count}`,
+                    margin,
+                    y
+                );
+                
+                y += 6;
+            });
+        } else {
+            pdf.text(
+                "No protocol breakdown available.",
+                margin,
+                y
+            );
+            y += 6;
+        }
+        y += 8;
+        
+        addSection("DNS Activity");
+        
+        pdf.text(
+            `DNS Requests: ${currentReport.dns_requests}`,
+            margin,
+            y
+        );
+        
+        y += 6;
+        
+        pdf.text(
+            `DNS Responses: ${currentReport.dns_responses}`,
+            margin,
+            y
+        );
+        
+        y += 10;
+        
+        if (
+            currentReport.sample_dns_queries &&
+            currentReport.sample_dns_queries.length > 0
+        ) {
+            addSection("Sample DNS Queries");
+            
+            currentReport.sample_dns_queries.forEach((query) => {
+                checkPageBreak();
+                pdf.text(
+                    `• ${query}`,
+                    margin,
+                    y
+                );
+                
+                y += 6;
+            
+            });
+            
+            y += 4;
+        }
+        
+        addSection("Top Conversations");
+        
+        if (
+            
+            currentReport.top_conversations &&
+            currentReport.top_conversations.length > 0
+        
+        ) {
+            
+            currentReport.top_conversations.forEach((conversation) => {
+                checkPageBreak();
+                pdf.text(
+                    `${conversation.source} -> ${conversation.destination} (${conversation.packet_count} packets)`,
+                    margin,
+                    y
+                );
+                
+                y += 6;
+            });
+        } else {
+            pdf.text(
+                "No conversation data available.",
+                margin,
+                y
+            );
+            
+            y += 6;
+        }
+        
+        y += 8;
+        
+        addSection("Issues Found");
+        
+        pdf.text(
+            `${currentReport.issues_found}`,
+            margin,
+            y
+        );
+        
+        y += 12;
+        
+        addSection("Layer8 Summary");
+        
+        const summaryLines = pdf.splitTextToSize(
+            
+            currentReport.summary,
+            textWidth
+        );
+        
+        summaryLines.forEach((line) => {
+            checkPageBreak();
+            
+            pdf.text(
+                line,
+                margin,
+                y
+            );
+            
+            y += 6;
+        });
+        pdf.save("layer8-pcap-analysis-report.pdf");
+    });
+    ``
+
 
     summaryOutput.innerHTML = html;
     lucide.createIcons();

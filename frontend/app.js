@@ -6,15 +6,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const fileInput = document.getElementById("pcap-file");
     const analyseButton = document.getElementById("analyse-button");
     const statusMessage = document.getElementById("status-message");
-    const resultsSection = document.getElementById("results-section");
-    const summaryOutput = document.getElementById("summary-output");
-    const packetCount = document.getElementById("packet-count");
     const sidebarToggle = document.getElementById("sidebar-toggle");
     const sidebar = document.querySelector(".sidebar");
-    const downloadReportButton = document.getElementById("download-report-button");
-
     const landingView = document.getElementById("landing-view");
-    const analyseAnotherButton = document.getElementById("analyse-another-button");
     const continueCard = document.getElementById("continue-card");
     const continueButton = document.getElementById("continue-button");
     const continueDetails = document.getElementById("continue-details");
@@ -27,14 +21,9 @@ document.addEventListener("DOMContentLoaded", () => {
         !fileInput ||
         !analyseButton ||
         !statusMessage ||
-        !resultsSection ||
-        !summaryOutput ||
-        !packetCount ||
         !sidebarToggle ||
         !sidebar ||
-        !downloadReportButton ||
         !landingView ||
-        !analyseAnotherButton ||
         !continueCard ||
         !continueButton ||
         !continueDetails
@@ -54,31 +43,6 @@ document.addEventListener("DOMContentLoaded", () => {
         continueCard.hidden = false;
     }
 
-    function showReport(report) {
-        latestReport = report;
-
-        packetCount.textContent =
-            `Packets found: ${report.totalPackets}`;
-
-        summaryOutput.textContent = report.summary;
-
-        downloadReportButton.hidden = false;
-        resultsSection.hidden = false;
-
-        document.body.classList.add("report-mode");
-
-        lucide.createIcons();
-    }
-
-    function showLandingPage() {
-        document.body.classList.remove("report-mode");
-
-        resultsSection.hidden = true;
-        summaryOutput.textContent = "";
-        downloadReportButton.hidden = true;
-        statusMessage.textContent = "";
-    }
-
     sidebarToggle.addEventListener("click", () => {
         const sidebarIsHidden =
             document.body.classList.toggle("sidebar-hidden");
@@ -92,22 +56,6 @@ document.addEventListener("DOMContentLoaded", () => {
             `<i data-lucide="columns-2"></i>`;
 
         lucide.createIcons();
-    });
-
-    continueButton.addEventListener("click", () => {
-        const savedReport = localStorage.getItem(latestReportKey);
-
-        if (!savedReport) {
-            statusMessage.textContent = "No previous report was found.";
-            return;
-        }
-
-        showReport(JSON.parse(savedReport));
-        
-    });
-
-    analyseAnotherButton.addEventListener("click", () => {
-        showLandingPage();
     });
 
     analyseButton.addEventListener("click", async () => {
@@ -125,10 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         analyseButton.disabled = true;
         statusMessage.textContent =
-            "Layer8 is reading the PCAP and creating your summary...";
-
-        summaryOutput.textContent = "";
-        downloadReportButton.hidden = true;
+            `Layer8 is currently analysing ${selectedFile.name}. This may take a moment...`;
         latestReport = null;
 
         try {
@@ -165,17 +110,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             window.location.href = `/frontend/summary.html?id=${data.report_id}`;
             return;
-            
-            continueDetails.textContent =
-                `${report.filename} • ${report.totalPackets} packets • ${report.createdAt}`;
-
-            continueCard.hidden = false;
-
-            showReport(report);
-
-            statusMessage.textContent = "Analysis complete.";
-
-            console.log("Layer8 analysis finished.");
 
         } catch (error) {
             console.error("Layer8 error:", error);
@@ -186,99 +120,5 @@ document.addEventListener("DOMContentLoaded", () => {
         } finally {
             analyseButton.disabled = false;
         }
-    });
-
-    downloadReportButton.addEventListener("click", () => {
-        if (!latestReport) {
-            statusMessage.textContent = "Please analyse a PCAP file first.";
-            return;
-        }
-
-        if (!window.jspdf) {
-            statusMessage.textContent =
-                "PDF library is missing. Check the jsPDF script in index.html.";
-            return;
-        }
-
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF();
-
-        const pageWidth = pdf.internal.pageSize.getWidth();
-        const margin = 16;
-        const textWidth = pageWidth - margin * 2;
-
-        let y = 18;
-
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(22);
-        pdf.text("Layer8 PCAP Analysis Report", margin, y);
-
-        y += 10;
-
-        pdf.setFont("helvetica", "normal");
-        pdf.setFontSize(11);
-        pdf.text(`Generated: ${latestReport.createdAt}`, margin, y);
-
-        y += 7;
-        pdf.text(`File analysed: ${latestReport.filename}`, margin, y);
-
-        y += 7;
-        pdf.text(`Packets found: ${latestReport.totalPackets}`, margin, y);
-
-        y += 10;
-
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(14);
-        pdf.text("Protocol Breakdown", margin, y);
-
-        y += 8;
-
-        pdf.setFont("helvetica", "normal");
-        pdf.setFontSize(11);
-
-        const protocols = latestReport.protocolBreakdown;
-
-        if (protocols && Object.keys(protocols).length > 0) {
-            Object.entries(protocols).forEach(([protocol, count]) => {
-                if (y > 280) {
-                    pdf.addPage();
-                    y = 18;
-                }
-
-                pdf.text(`${protocol}: ${count}`, margin, y);
-                y += 7;
-            });
-        } else {
-            pdf.text("No protocol breakdown available.", margin, y);
-            y += 7;
-        }
-
-        y += 6;
-
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(14);
-        pdf.text("Layer8 Summary", margin, y);
-
-        y += 8;
-
-        pdf.setFont("helvetica", "normal");
-        pdf.setFontSize(11);
-
-        const summaryLines = pdf.splitTextToSize(
-            latestReport.summary,
-            textWidth
-        );
-
-        summaryLines.forEach((line) => {
-            if (y > 280) {
-                pdf.addPage();
-                y = 18;
-            }
-
-            pdf.text(line, margin, y);
-            y += 6;
-        });
-
-        pdf.save("layer8-pcap-analysis-report.pdf");
     });
 });

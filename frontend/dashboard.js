@@ -1,4 +1,54 @@
 console.log("dashboard.js file is loading");
+function extractSummarySections(summary) {
+    const text = String(summary || "")
+        .replace(/\r\n?/g, "\n")
+        .replace(/\*\*/g, "")
+        .trim();
+
+    const headingPattern =
+        /(?:^|\n)[ \t]*(?:#{1,6}[ \t]*)?(?:\d+[.)][ \t]*)?(Quick summary|What was detected|Why it matters|Things worth checking|Suggested next steps)[ \t]*:?[ \t]*(?=\n|$)/gi;
+
+    const headings = [...text.matchAll(headingPattern)];
+    const sections = {};
+
+    headings.forEach((heading, index) => {
+        const name = heading[1].toLowerCase();
+        const start = heading.index + heading[0].length;
+        const end = headings[index + 1]?.index ?? text.length;
+
+        sections[name] = text.slice(start, end).trim();
+    });
+
+    return sections;
+}
+
+function fillInsightList(element, sectionText, fallbackMessage) {
+    element.replaceChildren();
+
+    if (!sectionText) {
+        const item = document.createElement("li");
+        item.textContent = fallbackMessage;
+        element.appendChild(item);
+        return;
+    }
+
+    // Split paragraphs and bullet points into separate list items.
+    const items = sectionText
+        .split(/\n\s*\n|\n(?=\s*(?:[-*+]|\d+[.)])\s+)/)
+        .map((item) =>
+            item
+                .replace(/^\s*(?:[-*+]|\d+[.)])\s+/, "")
+                .replace(/\s*\n\s*/g, " ")
+                .trim()
+        )
+        .filter(Boolean);
+
+    items.forEach((text) => {
+        const item = document.createElement("li");
+        item.textContent = text;
+        element.appendChild(item);
+    });
+}
 
 document.addEventListener("DOMContentLoaded", () => {
     lucide.createIcons();
@@ -139,38 +189,22 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const checksList = document.getElementById("things-worth-checking-list");
+            
             const nextStepsList = document.getElementById("suggested-next-steps-list");
+            
+            const sections = extractSummarySections(report.summary);
 
-            const checks = [];
-            const nextSteps = [];
+            fillInsightList(
+                checksList,
+                sections["things worth checking"],
+                "No things-to-check section was available in this saved summary."
+            );
 
-            if (report.dns_requests > 0 && report.dns_responses === 0) {
-                checks.push("DNS requests were found, but no responses were seen.");
-                nextSteps.push("Check whether DNS resolution was failing during the capture.");
-            }
-
-            if (report.top_conversations && report.top_conversations.length > 0) {
-                const topConversation = report.top_conversations[0];
-
-                checks.push(
-                    `Most traffic was between ${topConversation.source} and ${topConversation.destination}.`
-                );
-
-                nextSteps.push("Inspect the top conversation more closely in Wireshark.");
-            }
-
-            if (report.issues_found === 0) {
-                checks.push("No obvious issues were detected from the basic checks.");
-                nextSteps.push("Review the protocol breakdown and DNS queries for extra context.");
-            }
-
-            checksList.innerHTML = checks
-                .map((check) => `<li>${check}</li>`)
-                .join("");
-
-            nextStepsList.innerHTML = nextSteps
-                .map((step) => `<li>${step}</li>`)
-                .join("");
+            fillInsightList(
+                nextStepsList,
+                sections["suggested next steps"],
+                "No next-steps section was available in this saved summary."
+            );
         })
         .catch((error) => {
             console.error("Dashboard page error:", error);
