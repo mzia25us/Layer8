@@ -43,7 +43,7 @@ What Layer8 is not intended for is to become a replacement for existing packet a
 7. The user can explore their findings to assist in their understanding through the report overview and statistics dashboard.
 
 ```mermaid
-flowchard TD
+flowchart TD
     A[PCAP Upload] --> B[FastAPI Backend]
     B --> C[Scapy Packet Analysis]
     C --> D[Structured Network Findings]
@@ -55,6 +55,7 @@ flowchard TD
     G --> I[Report Overview]
     I --> J[PDF Export]
 ```
+
 ## Evidence-Based AI Integration
 
 A fundamental design decision with Layer8 is how network analysis is separated from the AI interpretation. 
@@ -186,5 +187,5 @@ The current application is intended for local use and is not hardened for public
 Developed by Mahnoor Zia. 
 
 Layer8 is an independent personal project developed to strengthen my understanding of network protocols, packet analysis, full-stack development and responsible AI integration. 
-_
-This is Layer8 V.1 with improvements still to come. Not the final working model._
+
+*This is Layer8 V.1 with improvements still to come. Not the final working model.*
